@@ -12,7 +12,7 @@ import unittest
 from pathlib import Path
 import tempfile
 
-from sbm_permutation_test import fit_sbm, monte_carlo_p, read_genders, shuffle_fits, shuffle_ids
+from Code.sbm_permutation_test import fit_sbm, monte_carlo_p, read_genders, shuffle_fits, shuffle_ids
 
 
 LABELS = ("A", "A", "A", "B", "B")

@@ -13,8 +13,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from sbm_permutation_test import OUT, GRAPH, METADATA, fit_sbm, read_graph, read_genders, shuffle_fits, monte_carlo_p, write_csv
-from test_sbm_permutation import LABELS, EDGES
+from Code.sbm_permutation_test import OUT, GRAPH, METADATA, fit_sbm, read_graph, read_genders, shuffle_fits, monte_carlo_p, write_csv
+from Code.test_sbm_permutation import LABELS, EDGES
 
 
 def probability_matrix(groups, fit):
