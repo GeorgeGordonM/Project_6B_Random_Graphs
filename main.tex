@@ -4,6 +4,7 @@
 \usepackage{xcolor}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsfonts}
+\usepackage{amsmath}
 \title{Project 6B Random Graphs}
 \author{Andris Morozovs, Dominik Fendler}
 \date{December 2026}
@@ -81,6 +82,35 @@ The stochastic blockmodel assumes that, given the block labels \(g\) and the blo
 \mathbb P\bigl(\{i,j\}\in E\mid g,\omega\bigr)=\omega_{g_i g_j},\qquad i<j.
 \]
 Here \(\omega_{ab}=\omega_{ba}\) is the probability that two students in blocks \(a\) and \(b\) have at least one recorded contact during the observation period.
+Let \(m_{rs}\) be the number of observed edges between groups \(r\) and \(s\), counting each edge once. The number of possible edges is
+\[
+N_{rs}=
+\begin{cases}
+n_r n_s, &r\ne s,\\[2mm]
+\binom{n_r}{2}, &r=s,
+\end{cases}
+\]
+where \(n_r\) is the size of group \(r\). Consequently,
+\[
+\widehat\omega_{rs}=\frac{m_{rs}}{N_{rs}}.
+\]
+Writing out the independent-edge model gives the likelihood
+\[
+L(\omega;A,g)
+=
+\prod_{i<j}
+\omega_{g_i g_j}^{A_{ij}}
+(1-\omega_{g_i g_j})^{1-A_{ij}}.
+\]
+Substituting the fitted probabilities and taking logarithms gives
+\[
+S(g)=
+\sum_{r\le s}
+\left[
+m_{rs}\log\widehat\omega_{rs}
++(N_{rs}-m_{rs})\log(1-\widehat\omega_{rs})
+\right].
+\]
 \section{Route A: Does your definition of an edge matter?}
 
 \section{notes about the project}
