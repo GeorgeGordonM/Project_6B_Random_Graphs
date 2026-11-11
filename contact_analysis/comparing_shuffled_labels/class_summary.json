@@ -1,0 +1,25 @@
+{
+  "grouping": "class",
+  "vertices": 180,
+  "edges": 2220,
+  "group_sizes": {
+    "MP*1": 31,
+    "MP*2": 35,
+    "PC": 38,
+    "PC*": 35,
+    "PSI*": 41
+  },
+  "observed_score": -4460.048809510196,
+  "B": 999,
+  "seed": 42,
+  "shuffled_mean": -6443.096840326756,
+  "shuffled_min": -6457.4455520567135,
+  "shuffled_max": -6393.438355632991,
+  "shuffled_at_least_observed": 0,
+  "monte_carlo_p": 0.001,
+  "minimum_attainable_p": 0.001,
+  "null": "Uniform label permutations over all fixed vertices; all group sizes preserved; refit each time",
+  "score_units": "Natural log (nats)",
+  "interpretation": "A small p indicates label-edge association, not necessarily more same-label contacts, causation, or unique real communities.",
+  "comparison_note": "More groups can improve raw fitted likelihood; compare each grouping to its own shuffled baseline rather than ranking raw scores."
+}

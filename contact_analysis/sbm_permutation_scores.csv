@@ -1,0 +1,12 @@
+shuffle,assignment,log_likelihood_nats,at_least_observed
+0,observed,-4460.048809510196,
+1,shuffled,-6427.54706185293,False
+2,shuffled,-6445.109856484794,False
+3,shuffled,-6439.902613225179,False
+4,shuffled,-6434.108321347856,False
+5,shuffled,-6449.028746441569,False
+6,shuffled,-6451.071653371322,False
+7,shuffled,-6438.783570846773,False
+8,shuffled,-6445.857077430987,False
+9,shuffled,-6439.311933673823,False
+10,shuffled,-6448.494279362731,False

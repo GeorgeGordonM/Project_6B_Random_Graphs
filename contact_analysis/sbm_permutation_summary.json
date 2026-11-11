@@ -1,0 +1,76 @@
+{
+  "score": "Maximized Bernoulli SBM log-likelihood conditional on fixed labels",
+  "logarithm": "natural (nats)",
+  "larger_scores_mean": "Better fit of the observed graph under the fitted SBM",
+  "graph_file": "contact_graph.graphml",
+  "graph_sha256": "49b3492b16179b8e9c07bfa9612eb2646ddf03addc9a48ec90be832b9156fd5b",
+  "vertices": 180,
+  "edges": 2220,
+  "group_sizes": {
+    "MP*1": 31,
+    "MP*2": 35,
+    "PC": 38,
+    "PC*": 35,
+    "PSI*": 41
+  },
+  "gender_counts_per_class": {
+    "MP*1": {
+      "F": 4,
+      "M": 27
+    },
+    "MP*2": {
+      "F": 8,
+      "M": 27
+    },
+    "PC": {
+      "F": 15,
+      "M": 23
+    },
+    "PC*": {
+      "F": 9,
+      "M": 26
+    },
+    "PSI*": {
+      "F": 12,
+      "M": 29
+    }
+  },
+  "gender_metadata_file": "highschool_2012_metadata.txt",
+  "shuffles": 10,
+  "seed": 20261008,
+  "rng": "Python random.Random (Mersenne Twister), shuffle fresh ID pools within gender each iteration",
+  "python_version": "3.13.14",
+  "vertex_order": "Ascending integer vertex ID",
+  "sampling": "Uniform ID permutations within gender, with replacement across iterations; class sizes and gender counts preserved",
+  "id_mapping": "Each original ID maps to a destination ID of the same gender; destination classes stay fixed",
+  "refitting": "All symmetric block probabilities refitted separately for every assignment",
+  "possible_pairs": "n_r*n_s for r<s; n_r*(n_r-1)/2 for r=s",
+  "observed_score": -4460.048809510196,
+  "shuffled_scores": [
+    -6427.54706185293,
+    -6445.109856484794,
+    -6439.902613225179,
+    -6434.108321347856,
+    -6449.028746441569,
+    -6451.071653371322,
+    -6438.783570846773,
+    -6445.857077430987,
+    -6439.311933673823,
+    -6448.494279362731
+  ],
+  "shuffled_mean": -6441.921511403796,
+  "shuffled_min": -6451.071653371322,
+  "shuffled_max": -6427.54706185293,
+  "shuffled_at_least_observed": 0,
+  "monte_carlo_formula": "(1 + count(shuffled_score >= observed_score))/(B + 1)",
+  "monte_carlo_numerator": 1,
+  "monte_carlo_denominator": 11,
+  "monte_carlo_p": 0.09090909090909091,
+  "minimum_attainable_p": 0.09090909090909091,
+  "checks": {
+    "group_sizes_preserved_in_all_shuffles": true,
+    "gender_counts_per_class_preserved_in_all_shuffles": true,
+    "graph_unchanged": true,
+    "block_counts_reconcile_with_graph": true
+  }
+}

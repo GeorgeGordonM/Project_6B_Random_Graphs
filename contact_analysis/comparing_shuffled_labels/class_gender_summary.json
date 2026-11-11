@@ -1,0 +1,30 @@
+{
+  "grouping": "class_gender",
+  "vertices": 180,
+  "edges": 2220,
+  "group_sizes": {
+    "[\"MP*1\", \"F\"]": 4,
+    "[\"MP*1\", \"M\"]": 27,
+    "[\"MP*2\", \"F\"]": 8,
+    "[\"MP*2\", \"M\"]": 27,
+    "[\"PC\", \"F\"]": 15,
+    "[\"PC\", \"M\"]": 23,
+    "[\"PC*\", \"F\"]": 9,
+    "[\"PC*\", \"M\"]": 26,
+    "[\"PSI*\", \"F\"]": 12,
+    "[\"PSI*\", \"M\"]": 29
+  },
+  "observed_score": -4395.38499323363,
+  "B": 999,
+  "seed": 42,
+  "shuffled_mean": -6411.441925486076,
+  "shuffled_min": -6441.354531876286,
+  "shuffled_max": -6343.865636251136,
+  "shuffled_at_least_observed": 0,
+  "monte_carlo_p": 0.001,
+  "minimum_attainable_p": 0.001,
+  "null": "Uniform label permutations over all fixed vertices; all group sizes preserved; refit each time",
+  "score_units": "Natural log (nats)",
+  "interpretation": "A small p indicates label-edge association, not necessarily more same-label contacts, causation, or unique real communities.",
+  "comparison_note": "More groups can improve raw fitted likelihood; compare each grouping to its own shuffled baseline rather than ranking raw scores."
+}

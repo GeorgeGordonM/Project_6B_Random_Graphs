@@ -1,0 +1,299 @@
+{
+  "sources": {
+    "thiers_2012.csv": {
+      "sha256": "d8c912f67763610e5144d0a8f19a80890a4f36b6d9f647396c0a5fa494a5a2c2"
+    },
+    "highschool_2012_metadata.txt": {
+      "sha256": "08bb2ebc52f91fd539fb00da438dd47e7f666500d74ffebf9b3e4d0da770f1a8"
+    }
+  },
+  "data_dictionary": "https://sociopatterns.org/datasets/high-school-dynamic-contact-networks/",
+  "policy": {
+    "period": "All supplied timestamps, no temporal filtering; each row covers [t-20,t].",
+    "vertices": "Union of metadata IDs and contact IDs; retain metadata-only IDs as isolates.",
+    "labels": "Metadata class is the group label; retain missing labels as Unknown. No imputation.",
+    "repeats": "Count distinct timestamps for each unordered non-self pair; one graph edge iff count > 0.",
+    "duplicates": "Deduplicate on (timestamp,min(id1,id2),max(id1,id2)).",
+    "loops": "Exclude self-contact rows from edge/time analysis.",
+    "time_units": "Seconds; pair time=20*w; person pair-time=sum of incident pair times.",
+    "simultaneous_contacts": "Person pair-time counts simultaneous partners separately.",
+    "quantiles": "Type 7 linear interpolation, zero-based index (n-1)*p."
+  },
+  "audit": {
+    "raw_contact_rows": 45047,
+    "metadata_rows": 180,
+    "blank_contact_lines": 0,
+    "blank_metadata_lines": 0,
+    "contact_ids": 180,
+    "metadata_ids": 180,
+    "contact_only_ids": [],
+    "metadata_only_ids": [],
+    "missing_class_ids": [],
+    "class_mismatch_count": 0,
+    "missing_metadata_gender_count": 0,
+    "missing_contact_class_fields": 0,
+    "exact_duplicate_rows": 0,
+    "duplicate_interval_keys": 0,
+    "loop_rows": 0,
+    "duplicate_metadata_ids": 0,
+    "timestamps_are_multiples_of_20": true,
+    "timestamps_are_nondecreasing": true,
+    "retained_interval_rows": 45047
+  },
+  "observation": {
+    "timestamp_min": 1353303380,
+    "timestamp_max": 1354032880,
+    "interval_start_utc": "2012-11-19T05:36:00+00:00",
+    "interval_end_utc": "2012-11-27T16:14:40+00:00",
+    "interval_start_paris": "2012-11-19T06:36:00+01:00",
+    "interval_end_paris": "2012-11-27T17:14:40+01:00",
+    "distinct_recorded_timestamps": 11273,
+    "daily_rows": {
+      "2012-11-19": 9957,
+      "2012-11-20": 6636,
+      "2012-11-21": 2895,
+      "2012-11-22": 5346,
+      "2012-11-23": 7718,
+      "2012-11-26": 7818,
+      "2012-11-27": 4677
+    }
+  },
+  "graph": {
+    "vertices": 180,
+    "edges": 2220,
+    "density": 0.1378026070763501,
+    "isolates": [],
+    "groups": {
+      "MP*1": 31,
+      "MP*2": 35,
+      "PC": 38,
+      "PC*": 35,
+      "PSI*": 41
+    },
+    "within_group_edges": 1575,
+    "between_group_edges": 645,
+    "within_group_intervals": 41266,
+    "between_group_intervals": 3781
+  },
+  "degrees": {
+    "n": 180,
+    "min": 2,
+    "q1": 17.0,
+    "median": 24.0,
+    "q3": 33.0,
+    "p90": 39.0,
+    "p95": 42.099999999999966,
+    "p99": 48.420000000000016,
+    "max": 56,
+    "mean": 24.666666666666668,
+    "population_sd": 10.97117435221347,
+    "sum": 4440
+  },
+  "edge_weights_intervals": {
+    "n": 2220,
+    "min": 1,
+    "q1": 1.0,
+    "median": 3.0,
+    "q3": 10.25,
+    "p90": 36.0,
+    "p95": 83.04999999999973,
+    "p99": 360.6699999999996,
+    "max": 1280,
+    "mean": 20.291441441441442,
+    "population_sd": 71.88577788329351,
+    "sum": 45047
+  },
+  "edge_total_contact_seconds": {
+    "n": 2220,
+    "min": 20,
+    "q1": 20.0,
+    "median": 60.0,
+    "q3": 205.0,
+    "p90": 720.0,
+    "p95": 1660.9999999999945,
+    "p99": 7213.399999999992,
+    "max": 25600,
+    "mean": 405.8288288288288,
+    "population_sd": 1437.7155576658702,
+    "sum": 900940
+  },
+  "vertex_total_pair_contact_seconds": {
+    "n": 180,
+    "min": 60,
+    "q1": 3575.0,
+    "median": 6420.0,
+    "q3": 13675.0,
+    "p90": 22650.0,
+    "p95": 33255.99999999999,
+    "p99": 43941.20000000009,
+    "max": 55700,
+    "mean": 10010.444444444445,
+    "population_sd": 9828.5164372872,
+    "sum": 1801880
+  },
+  "degree_bins": [
+    [
+      "0\u20139",
+      15
+    ],
+    [
+      "10\u201319",
+      51
+    ],
+    [
+      "20\u201329",
+      51
+    ],
+    [
+      "30\u201339",
+      47
+    ],
+    [
+      "40\u201349",
+      14
+    ],
+    [
+      "50\u201359",
+      2
+    ]
+  ],
+  "edge_time_bins": [
+    {
+      "lower_seconds_inclusive": 20,
+      "upper_seconds_exclusive": 60,
+      "count": 1068
+    },
+    {
+      "lower_seconds_inclusive": 60,
+      "upper_seconds_exclusive": 300,
+      "count": 704
+    },
+    {
+      "lower_seconds_inclusive": 300,
+      "upper_seconds_exclusive": 1200,
+      "count": 300
+    },
+    {
+      "lower_seconds_inclusive": 1200,
+      "upper_seconds_exclusive": 3600,
+      "count": 91
+    },
+    {
+      "lower_seconds_inclusive": 3600,
+      "upper_seconds_exclusive": 7200,
+      "count": 34
+    },
+    {
+      "lower_seconds_inclusive": 7200,
+      "upper_seconds_exclusive": null,
+      "count": 23
+    }
+  ],
+  "group_density_upper_triangle": [
+    [
+      "MP*1",
+      "MP*1",
+      314,
+      465,
+      0.6752688172043011
+    ],
+    [
+      "MP*1",
+      "MP*2",
+      190,
+      1085,
+      0.17511520737327188
+    ],
+    [
+      "MP*1",
+      "PC",
+      35,
+      1178,
+      0.029711375212224108
+    ],
+    [
+      "MP*1",
+      "PC*",
+      15,
+      1085,
+      0.013824884792626729
+    ],
+    [
+      "MP*1",
+      "PSI*",
+      28,
+      1271,
+      0.022029897718332022
+    ],
+    [
+      "MP*2",
+      "MP*2",
+      263,
+      595,
+      0.44201680672268906
+    ],
+    [
+      "MP*2",
+      "PC",
+      35,
+      1330,
+      0.02631578947368421
+    ],
+    [
+      "MP*2",
+      "PC*",
+      9,
+      1225,
+      0.007346938775510204
+    ],
+    [
+      "MP*2",
+      "PSI*",
+      38,
+      1435,
+      0.0264808362369338
+    ],
+    [
+      "PC",
+      "PC",
+      432,
+      703,
+      0.6145092460881935
+    ],
+    [
+      "PC",
+      "PC*",
+      104,
+      1330,
+      0.07819548872180451
+    ],
+    [
+      "PC",
+      "PSI*",
+      87,
+      1558,
+      0.0558408215661104
+    ],
+    [
+      "PC*",
+      "PC*",
+      225,
+      595,
+      0.37815126050420167
+    ],
+    [
+      "PC*",
+      "PSI*",
+      104,
+      1435,
+      0.07247386759581882
+    ],
+    [
+      "PSI*",
+      "PSI*",
+      341,
+      820,
+      0.41585365853658535
+    ]
+  ]
+}

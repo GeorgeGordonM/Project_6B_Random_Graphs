@@ -1,0 +1,84 @@
+{
+  "vertices": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "edges": [
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      1,
+      4
+    ]
+  ],
+  "observed_groups": {
+    "A": [
+      1,
+      2,
+      3
+    ],
+    "B": [
+      4,
+      5
+    ]
+  },
+  "observed_score": -4.612909758082266,
+  "observed_block_fits": [
+    {
+      "group1": "A",
+      "group2": "A",
+      "edges": 2,
+      "possible_edges": 3,
+      "p_hat": 0.6666666666666666
+    },
+    {
+      "group1": "A",
+      "group2": "B",
+      "edges": 1,
+      "possible_edges": 6,
+      "p_hat": 0.16666666666666666
+    },
+    {
+      "group1": "B",
+      "group2": "B",
+      "edges": 1,
+      "possible_edges": 1,
+      "p_hat": 1.0
+    }
+  ],
+  "shuffled_scores": [
+    -5.728627514653315,
+    -5.728627514653315,
+    -6.06842558824411,
+    -4.612909758082266,
+    -5.728627514653315,
+    -5.728627514653315,
+    -5.728627514653315,
+    -4.612909758082266,
+    -6.06842558824411,
+    -4.612909758082266
+  ],
+  "B": 10,
+  "seed": 20261008,
+  "shuffled_above": 0,
+  "shuffled_tied": 3,
+  "shuffled_at_least_observed": 3,
+  "monte_carlo_p": 0.36363636363636365,
+  "exact_allocation_count": 10,
+  "exact_above": 1,
+  "exact_tied": 2,
+  "exact_tail_probability": 0.3
+}
