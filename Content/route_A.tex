@@ -1,0 +1,33 @@
+\section{Route A: Does definition of Edge Matter?} \label{sec:RouteA}
+So far, we analysed the importance of the recorded labels to explain whenever students had at least one recorded contact. Hence, student pairs which had a single brief interaction are treated the same as student pairs, which had multiple interactions or longer lasting interactions. Therefore, the SBM does not distinguish between these different kinds of interactions. However, we want to learn whether the recorded labels perform differently well in explaining different kind of interactions. For this project, we focus on the cumulative interaction time between students during the observation period. This means that we analyse the explanatory power of the recorded labels for the cumulative interaction time between students exceeding a certain threshold.
+
+We compared the existing graph for a threshold of 20 seconds with stricter graphs, which used thresholds of 100 seconds and 10 minutes respectively. A comparison between the structures of the three graphs is presented in Table X. Trivially, increasing the threshold for counting an interaction between students results in graphs with fewer edges, which lowers density. Moreover, it is noteworthy that the proportion of edges running within classes increases. This suggests that contacts accumulating more time are more concentrated within classes.
+
+For each stricter graphs, we perform the same SBM analysis as for the original graph in the prior section, to study how the edges are associated with the labels. This is done for both possible class definitions on 5 runs of 999 shuffles for each. For each threshold and class definition, the Monte Carlo value attains the minimum of 0.001. This gives strong evidence for the association of the labels in explaining contacts. This is further indicated by the histogram of likelihood values of the Monte Carlo shuffles compared to the observed model (Graph X), which shows a substantial gap for all specifications.
+In our research, we ask whether the recorded groups describe brief encounters and sustained contacts in the same way. For this, comparing the fitted block probabilities themselves is not of substantial interest, as they are non-increasing in strictness by design. Instead, we look at the fitted block probabilities standardizes by the density of the graph. These values tell us how much the fitted block probabilities deviate from a random graph in which the recorded labels would not matter, and are presented in Table X. 
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{c c c c c c}
+    \hline
+         Minimum Contact & Edges & Original edges retained & Density & Edges within classes & Edges with classes (also defined by gender) \\
+         20s & 2,220 & 100\% & 13.78\% & 70.9\% & 46.2 \% \\
+         100s & 881 & 39.7\% & 5.47\% & 83.2\% & 56.6 \% \\
+         600s & 267 & 12.0\% & 1.66\% & 88.8\% & 65.5 \% \\
+    \hline
+    \end{tabular}
+    \caption{Caption}
+    \label{tab:placeholder}
+\end{table}
+
+Observations
+\begin{itemize}
+    \item with increasing threshold, contact more focussed within groups
+    \item However, differences intragroup (increasing exceeding of baseline for MP1, PC, and PSI, decreasing for others)
+    \item intergroup interactions more common between related groups (especially MPs), but still at random baseline, or below
+    \item prior stuff reflected by "with-gender groupings" (trivial)
+    \item different classes with different effects of how gender plays role within class
+    \item does gender matter for inter-group contact? (no girl-girl inter-group contact at 600s)
+    \item development of intra-group between-gender contact: PC makes no gender distinction, MP1 \& PC* with large distinction (more inter-gender)
+\end{itemize}
+

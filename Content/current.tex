@@ -1,0 +1,163 @@
+
+\section{Introduction} \label{sec:introduction}
+
+Wearable sensors can record which students in a school meet face to face. All students are distributed into classes so it is tempting to read these class labels as the ``communities'' of the contact network. Peel, Larremore and
+Clauset~\cite{peel2017} warn against this: a recorded label need not match the structure of the network, and a label that does not match it may still describe something real. This report asks:
+\begin{quote}
+\emph{When does a recorded class describe the contacts in a real
+network, and which choices in the data analysis affect that conclusion?}
+\end{quote}
+To answer this, we study the 2012 high-school contacts data set of the
+SocioPatterns collaboration~\cite{fournet2014}. Section~\ref{sec:Part1} turns the
+raw contact records into a simple graph and describes it.
+Section~\ref{sec:Part2} fits a stochastic block model (SBM) whose blocks are the
+recorded classes, computes its maximised log-likelihood $S(g)$, and compares it
+with the scores obtained after shuffling the class labels over the students.
+Section~\ref{sec:RouteA} asks whether the conclusion changes when an
+edge requires at least 100 seconds or 10 minutes of recorded contact instead of
+a single 20-second interval.
+
+
+\textbf{Data. }For the analysis of contact patterns, we look at high school contacts data set. The data was collected in November 2012 in Marseilles, France and contains network of contacts between students in a high school \cite{sociopatterns_hs2012}. Students wore sensors that recorded when two students were in close
+face-to-face contact, with a temporal resolution of 20~seconds \cite{fournet2014}. The data cover seven days of school activity, from Monday to Tuesday (excluding Saturday and Sunday) of the following week in November 2012. The students belong to five classes, and the
+metadata file gives the class and the gender of every student. 
+
+
+
+\section{Data and Graph construction} \label{sec:Part1}
+
+
+\paragraph{Data and checks.}
+We use the contact list \texttt{thiers\_2012.csv} (one row per 20-second interval: time $t$, students $i$ and $j$, their classes $C_i$ and $C_j$) and the metadata file \texttt{highschool\_2012\_\allowbreak metadata.txt} (student, class, gender). The contact list has 45\,047 rows. All 180 students of the metadata file occur in the contact list, and they form five classes (MP*1, MP*2, PC, PC*, PSI*) of sizes 31, 35, 38, 35 and 41. We found no missing labels or values, no loops ($i=j$), no duplicate rows, and no disagreement between the class labels in the two files.
+
+\paragraph{Graph construction.}
+We keep the whole observation period and all 180 students as vertices. Because one row is one 20-second interval, the same pair appears in many rows. For $i\neq j$ let $w_{ij}$ be the number of rows that record the pair $\{i,j\}$; the total contact time of the pair is $20\,w_{ij}$ seconds. The graph $G=(V,E)$ is simple and unweighted, with $\{i,j\}\in E$ if and only if $w_{ij}>0$. Duplicate rows and loops would be removed before counting, and a student without a class label would be removed; none of these occur, and no student is isolated.
+
+\paragraph{Results.}
+The graph has $|V|=180$ vertices and $|E|=2220$ edges, so its density is $0.138$, and it is connected. The degrees range from 2 to 56 with mean $24.7$ and median 24 (Figure~\ref{fig:dist}, left). The total contact time of an edge is very uneven (Figure~\ref{fig:dist}, middle and right): the median is 60\,s, the mean 406\,s and the maximum 25\,600\,s ($\approx 7$ hours). In total, 785 edges (35.4\%) consist of a single 20-second interval, 881 edges (39.7\%) have at least 100\,s and 267 edges (12.0\%) at least 10 minutes of contact.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{Figures/degree_contact_time.png}
+\caption{Degree distribution (left) and total contact time per edge: in minutes with a logarithmic vertical axis (middle) and as $\log_{10}$ of seconds (right).}
+\label{fig:dist}
+\end{figure}
+
+Table~\ref{tab:dens} gives the edge density $\rho_{rs}$ between classes $r$ and $s$: the number of edges between them divided by the number of possible pairs ($n_rn_s$ for $r\neq s$ and $n_r(n_r-1)/2$ for $r=s$). 
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{l r ccccc}
+\hline
+ & $n_r$ & \texttt{MP*1} & \texttt{MP*2} & \texttt{PC} & \texttt{PC*} & \texttt{PSI*} \\
+\hline
+\texttt{MP*1} & 31 & \textbf{0.675} & 0.175 & 0.030 & 0.014 & 0.022 \\
+\texttt{MP*2} & 35 & 0.175 & \textbf{0.442} & 0.026 & 0.007 & 0.026 \\
+\texttt{PC}   & 38 & 0.030 & 0.026 & \textbf{0.615} & 0.078 & 0.056 \\
+\texttt{PC*}  & 35 & 0.014 & 0.007 & 0.078 & \textbf{0.378} & 0.072 \\
+\texttt{PSI*} & 41 & 0.022 & 0.026 & 0.056 & 0.072 & \textbf{0.416} \\
+\hline
+\end{tabular}
+\caption{Class sizes $n_r$ and edge densities $\rho_{rs}$ between the recorded classes (diagonal: inside a class).}
+\label{tab:dens}
+\end{table}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figures/class_density_heatmap.png}
+    \caption{Caption}
+    \label{fig:placeholder}
+\end{figure}
+
+\section{Part 2} \label{sec:Part2}
+The stochastic blockmodel assumes that, given the block labels \(g\) and the block probability matrix \(\omega\), the edge indicators for distinct unordered pairs of students are independent, with
+\[
+\mathbb P\bigl(\{i,j\}\in E\mid g,\omega\bigr)=\omega_{g_i g_j},\qquad i<j.
+\]
+Here \(\omega_{ab}=\omega_{ba}\) is the probability that two students in blocks \(a\) and \(b\) have at least one recorded contact during the observation period.
+Let \(m_{rs}\) be the number of observed edges between groups \(r\) and \(s\), counting each edge once. The number of possible edges is
+\[
+N_{rs}=
+\begin{cases}
+n_r n_s, &r\ne s,\\[2mm]
+\binom{n_r}{2}, &r=s,
+\end{cases}
+\]
+where \(n_r\) is the size of group \(r\). Consequently,
+\[
+\widehat\omega_{rs}=\frac{m_{rs}}{N_{rs}}.
+\]
+Writing out the independent-edge model gives the likelihood
+\[
+L(\omega;A,g)
+=
+\prod_{i<j}
+\omega_{g_i g_j}^{A_{ij}}
+(1-\omega_{g_i g_j})^{1-A_{ij}}.
+\]
+Substituting the fitted probabilities and taking logarithms gives
+\[
+S(g)=
+\sum_{r\le s}
+\left[
+m_{rs}\log\widehat\omega_{rs}
++(N_{rs}-m_{rs})\log(1-\widehat\omega_{rs})
+\right].
+\]
+A larger score means that the fitted model assigns greater likelihood to the observed graph.
+We then keep the entire graph fixed, randomly reassign the labels while preserving every group size, and refit the block probabilities after every shuffle. This produces shuffled scores
+\[
+S(g^{(1)}),\ldots,S(g^{(B)}).
+\]
+The null hypothesis for this comparison is that, conditional on the group sizes, the labels of the vertices have no effect on the observed connections. 
+We compare these scores using the Monte Carlo value:
+\[
+\widehat p
+=
+\frac{
+1+\#\{b:S(g^{(b)})\ge S(g)\}
+}{
+B+1
+}.
+\]
+For $B=999$ none of the shuffled networks attained a score at least as large as that of the original model. Thus the Monte Carlo value attained its minimum of $0.001$. The results of this test is plotted in 
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{contact_analysis/comparing_shuffled_labels/class_comparison.png}
+    \caption{Caption}
+    \label{fig:Shuffled scores}
+\end{figure}
+\section{Route A: Does your definition of an edge matter?}
+
+\section{notes about the project}
+
+\begin{itemize}
+    \item High school contacts data set (2012)
+    \item most likely route A of the 2 routes
+    \item questions in the meeting: What exactly is the the resolution
+    \item what value of B do we take? 999 or 9999 (to have denominator $10^x$ for $x = 3$ or $4$)
+
+    \item Change definition of edge to how many interactions regarding connecting time (myb) 
+
+    
+\end{itemize}
+
+\section{steps}
+\begin{itemize}
+    \item Plots /Tables of basic simple graph using $w_{ij} > 0$
+    \item TEsting shuffled network against given network
+    \item Write introduction to out project and start writing about the first exercise (Andris) 
+    \item Look into genders as well in the SBM
+    \item Check code for both part 1 and 2 
+    \item Run Monte carlo value "Code" with a large B
+    \item Look at genders and shuffle genders not classes for part 2 and look at the result and explain that gender does not play such a big role as communities. 
+    \item look and explain the time comparison probabilities (for example females in MP1 for 20s, 100s and 600s remains the same)     
+
+
+    
+    
+\end{itemize}
+
+
+\section{Appendix A: Code}
+
