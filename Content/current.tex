@@ -109,7 +109,22 @@ m_{rs}\log\widehat\omega_{rs}
 \right].
 \]
 A larger score means that the fitted model assigns greater likelihood to the observed graph.
-We first compute \(S(g^{\mathrm{obs}})\) using the recorded classes as blocks. We then keep the entire graph fixed and uniformly shuffle the recorded class labels among all students. Each shuffled label list defines a new block assignment \(g^{(b)}\), with the same block sizes \(n_r\) as the recorded classes. We refit the block probabilities for each shuffled assignment. This produces shuffled scores
+We first compute \(S(g^{\mathrm{obs}})\) using the recorded classes as blocks.
+
+We then keep the entire graph fixed and shuffle the recorded class labels using a Fisher--Yates shuffle. Let \(n=|V|\). For each shuffle, we start with a copy of the list of recorded class labels: position \(i\) corresponds to fixed student \(i\), and its entry is initially \(C_i\). For \(k=n,n-1,\ldots,2\), we choose an index \(j\) uniformly from \(\{1,\ldots,k\}\) and swap the entries in positions \(j\) and \(k\). Position \(k\) is then left unchanged during the remaining steps. Choosing \(j=k\) leaves the entry in place. The resulting list defines the shuffled block assignment \(g^{(b)}\).
+
+To see why this samples uniformly, temporarily distinguish all \(n\) label entries, including copies of the same class label. For any specified final ordering, the required entry is selected for position \(n\) with probability \(1/n\), then for position \(n-1\) with conditional probability \(1/(n-1)\), and so on. Thus every ordering of the distinguished entries has probability
+\[
+\frac{1}{n}\cdot\frac{1}{n-1}\cdots\frac{1}{2}\cdot 1=\frac{1}{n!}.
+\]
+
+Repeated class labels do not change the uniformity of the sampling. For any class-label assignment preserving the class sizes, the \(n_r\) distinguished copies of class \(r\) can be arranged among its assigned positions in \(n_r!\) ways without changing the class-label list. For example, with labels \(A_1,A_2,B_1,B_2\), the class assignment \((A,B,A,B)\) can arise in \(2!\times2!=4\) ways: the two A entries can exchange places, and independently the two B entries can exchange places. Every assignment with two A labels and two B labels has the same number of distinguished orderings. In general, each class-label assignment corresponds to \(\prod_r n_r!\) distinguished orderings and therefore has probability
+\[
+\frac{\prod_r n_r!}{n!}.
+\]
+This probability is the same for every assignment preserving the class sizes. Each shuffle therefore samples a block assignment \(g^{(b)}\) uniformly, with the original block sizes \(n_r\) and the graph unchanged.
+
+We refit the block probabilities for each shuffled assignment. This produces shuffled scores
 \[
 S(g^{(1)}),\ldots,S(g^{(B)}).
 \]
