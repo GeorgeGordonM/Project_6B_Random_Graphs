@@ -18,8 +18,8 @@ edge requires at least 100 seconds or 10 minutes of recorded contact instead of
 a single 20-second interval.
 
 
-\textbf{Data. }For the analysis of contact patterns, we look at high school contacts data set. The data was collected in November 2012 in Marseilles, France and contains network of contacts between students in a high school \cite{sociopatterns_hs2012}. Students wore sensors that recorded when two students were in close
-face-to-face contact, with a temporal resolution of 20~seconds \cite{fournet2014}. The data cover seven days of school activity, from Monday to Tuesday (excluding Saturday and Sunday) of the following week in November 2012. The students belong to five classes, and the
+\textbf{Data. }For the analysis of contact patterns, we look at high school contacts data set. The data was collected in November 2012 in Marseille, France and contains network of contacts between students in a high school \cite{sociopatterns_hs2012}. Students wore sensors that recorded when two students were in close
+face-to-face contact, with a temporal resolution of 20~seconds \cite{fournet2014}. The data covers seven days of school activity, from Monday to Tuesday (excluding Saturday and Sunday) of the following week in November 2012. The students belong to five classes, and the
 metadata file gives the class and the gender of every student. 
 
 
@@ -70,6 +70,9 @@ Table~\ref{tab:dens} gives the edge density $\rho_{rs}$ between classes $r$ and 
 \end{figure}
 
 \section{Part 2} \label{sec:Part2}
+
+\textcolor{red}{ change names of classes, blocks, so that it maches and is less confusing. }
+
 The stochastic blockmodel assumes that, given the block labels \(g\) and the block probability matrix \(\omega\), the edge indicators for distinct unordered pairs of students are independent, with
 \[
 \mathbb P\bigl(\{i,j\}\in E\mid g,\omega\bigr)=\omega_{g_i g_j},\qquad i<j.

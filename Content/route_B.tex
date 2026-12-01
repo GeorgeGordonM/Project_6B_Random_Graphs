@@ -1,0 +1,11 @@
+\section{Route B: Is the relation stable over time?} \label{sec:routeB}
+
+In addition to route A, where we modified the graph such that there is an edge between two students based on their contact time, in this part we create a graph for each day. 
+
+Our goal in this part is to observe whether the relation between the recorded classes and the contacts is stable over time, or whether it depends on the part of the observation period we use. Since our data set contains seven school days, for this part we assume "stable over time" means stable over the whole seven day period. 
+
+We split the contact data into seven school days and construct one simple graph $G_d$ for each day $d = 1, 2, 3, \dots, 7$. Every graph contains all 180 students as vertices, so a student without contact on that day is an isolated vertex. On each daily graph we apply the label test as we did in Section \ref{sec:Part2}. we fit the stochastic block model with the recorded
+classes and compare its score $S_d(g)$ with the scores of $B=9999$ shuffles
+of the labels that preserve the class sizes. The number of contacts and of
+active students changes from day to day, so we never compare raw scores across
+days. 
