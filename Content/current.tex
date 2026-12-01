@@ -120,10 +120,11 @@ We then keep the entire graph fixed and shuffle the recorded class labels using 
     \label{fig:fisher-yates}
 \end{figure}
 
-To see why this samples uniformly, temporarily distinguish all \(n\) label entries, including copies of the same class label. For any specified final ordering, the required entry is selected for position \(n\) with probability \(1/n\), then for position \(n-1\) with conditional probability \(1/(n-1)\), and so on. Thus every ordering of the distinguished entries has probability
+To see why this samples uniformly over all possible orderings, temporarily distinguish all \(n\) label entries, including copies of the same class label. For any specified final ordering, the required entry is selected for position \(n\) with probability \(1/n\), then for position \(n-1\) with conditional probability \(1/(n-1)\), and so on. Thus every ordering of the distinguished entries has probability
 \[
 \frac{1}{n}\cdot\frac{1}{n-1}\cdots\frac{1}{2}\cdot 1=\frac{1}{n!}.
 \]
+Note that every ordering is achievable with this shuffle, thus this samples uniformly over all possible orderings.
 
 Repeated class labels do not change the uniformity of the sampling. For any class-label assignment preserving the class sizes, the \(n_r\) distinguished copies of class \(r\) can be arranged among its assigned positions in \(n_r!\) ways without changing the class-label list. In general, each class-label assignment corresponds to \(\prod_r n_r!\) distinguished orderings and therefore has probability
 \[

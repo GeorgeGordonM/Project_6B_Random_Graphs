@@ -3,31 +3,35 @@ So far, we analysed the importance of the recorded labels to explain whenever st
 However, in our research, we ask whether the recorded groups describe brief encounters and sustained contacts in the same way. For this project, we focus on the cumulative interaction time between students during the observation period. This means that we analyse the explanatory power of the recorded labels for the cumulative interaction time between students exceeding a certain threshold.
 More explicit, we compared the existing graph for a threshold of 20 seconds with stricter graphs, which used thresholds of 100 seconds and 10 minutes respectively. 
 
-Running the same Monte Carlo value analysis as in the prior section for the stricter graphs, each attains the minimum value of 0.001. This underlines that the classes remain relevant for explaining the higher-duration contacts. Although, this result does not imply that the recorded classes are equally informative for the respective networks, it underlines the strong explanatory power the recorded classes have for contact independent of the overall duration.
+Running the same Monte Carlo value analysis as in the prior section for the stricter graphs, each attains the minimum value of 0.001. This underlines that the classes remain relevant for explaining the higher-duration contacts. Although, this result does not imply that the recorded classes are equally informative for the respective networks, it underlines the strong relevance the recorded classes have for contact independent of the overall duration.
 
-Next, we address whether the recorded classes describe brief encounters and sustained contact in the same way. Looking at the graph structures of the three graphs (Table X), we observe that the proportion of edges running within classes increases with a stricter threshold. This result establishes a
-
-A comparison between the structures of the three graphs is presented in Table X. Trivially, increasing the threshold for counting an interaction between students results in graphs with fewer edges, which lowers density. Nonetheless, the proportion of edges running within classes increases, which establishes an increasingly assortative structure. Hence, contacts accumulating more time are more concentrated within classes. 
-
-Nevertheless, it is worth asking whether this development occurs uniformly across all classes. 
-
-For each stricter graphs, we perform the same SBM analysis as for the original graph in the prior section, to study how the edges are associated with the labels. This is done for both possible class definitions on 5 runs of 999 shuffles for each. For each threshold and class definition, the Monte Carlo value attains the minimum of 0.001. This gives strong evidence for the association of the labels in explaining contacts. This is further indicated by the histogram of likelihood values of the Monte Carlo shuffles compared to the observed model (Graph X), which shows a substantial gap for all specifications.
-
-In our research, we ask whether the recorded groups describe brief encounters and sustained contacts in the same way. For this, comparing the fitted block probabilities themselves is not of substantial interest, as they are non-increasing in strictness by design. Instead, we look at the fitted block probabilities standardizes by the density of the graph. These values tell us how much the fitted block probabilities deviate from a random graph in which the recorded labels would not matter, and are presented in Table X. 
+Next, we address whether the recorded classes describe brief encounters and sustained contact in the same way. Looking at the graph structures of the three graphs (Table X), we observe that the proportion of edges running within classes increases with a stricter threshold. This result establishes an increasingly assortative graph structure meaning that connections are increasingly denser within groups relative to  between groups connections.
 
 \begin{table}[htbp]
     \centering
-    \begin{tabular}{c c c c c c}
-    \hline
-         Minimum Contact & Edges & Original edges retained & Density & Edges within classes & Edges with classes (also defined by gender) \\
-         20s & 2,220 & 100\% & 13.78\% & 70.9\% & 46.2 \% \\
-         100s & 881 & 39.7\% & 5.47\% & 83.2\% & 56.6 \% \\
-         600s & 267 & 12.0\% & 1.66\% & 88.8\% & 65.5 \% \\
-    \hline
+    \begin{tabular}{ccc}
+        \hline
+        Minimum Contact & Density & Edges within classes \\
+        \hline
+        20s  & 13.78\% & 70.9\% \\
+        100s & 5.47\%  & 83.2\% \\
+        600s & 1.66\%  & 88.8\% \\
+        \hline
     \end{tabular}
     \caption{Caption}
     \label{tab:placeholder}
 \end{table}
+
+
+Nevertheless, it is worth asking whether this development occurs uniformly across all classes. For this, we consider the fitted block probabilities $\widehat{\omega}_{rs}^{(t)}$, where $r$ and $s$ denote the classes and $t$ denotes the contact-duration threshold. As the graph density $\rho^{(t)}$ decreases with increasing thresholds, we normalize the fitted block probabilities by their respective graph densities to facilitate comparisons across thresholds.
+
+Here, the graph density can be considered as the baseline edge probability that a fitted Erd\H{o}s--R\'enyi model would assign to any pair of vertices, regardless of their class membership. Furthermore, to represent multiplicative deviations above and below this baseline symmetrically, we define
+\[
+R_{rs}^{(t)} =
+\log\left(\frac{\widehat{\omega}_{rs}^{(t)}}{\rho^{(t)}}\right).
+\]
+Positive values of $R_{rs}^{(t)}$ indicate higher connectivity relative to the baseline, while negative values indicate lower connectivity. A value of zero indicates that the fitted block probability equals the overall graph density.
+
 
 Observations
 \begin{itemize}
