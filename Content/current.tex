@@ -71,14 +71,14 @@ Table~\ref{tab:dens} gives the edge density $\rho_{rs}$ between classes $r$ and 
 
 \section{Part 2} \label{sec:Part2}
 
-\textcolor{red}{ change names of classes, blocks, so that it maches and is less confusing. }
+We use the five recorded classes, MP*1, MP*2, PC, PC* and PSI*, as the blocks of a stochastic block model (SBM). As in Section~\ref{sec:Part1}, \(C_i\) denotes student \(i\)'s recorded class. We write \(g_i\) for the student's assigned SBM block and \(g=(g_i)_{i\in V}\) for the block assignment of all students. For the observed class assignment, \(g_i^{\mathrm{obs}}=C_i\). During the permutation test, the assigned blocks change while the recorded classes and the contact graph remain fixed. Throughout this section, \(r\) and \(s\) denote blocks, in the class order used in Table~\ref{tab:dens}.
 
-The stochastic blockmodel assumes that, given the block labels \(g\) and the block probability matrix \(\omega\), the edge indicators for distinct unordered pairs of students are independent, with
+Let \(A\) be the adjacency matrix of the observed graph, with \(A_{ij}=1\) if \(\{i,j\}\in E\) and \(A_{ij}=0\) otherwise. The SBM assumes that, given the block assignment \(g\) and the block probability matrix \(\omega\), the edge indicators for distinct unordered pairs of students are independent, with
 \[
 \mathbb P\bigl(\{i,j\}\in E\mid g,\omega\bigr)=\omega_{g_i g_j},\qquad i<j.
 \]
-Here \(\omega_{ab}=\omega_{ba}\) is the probability that two students in blocks \(a\) and \(b\) have at least one recorded contact during the observation period.
-Let \(m_{rs}\) be the number of observed edges between groups \(r\) and \(s\), counting each edge once. The number of possible edges is
+Here \(\omega_{rs}=\omega_{sr}\) is the probability that two students assigned to blocks \(r\) and \(s\) have at least one recorded contact during the observation period.
+For a given block assignment \(g\), let \(m_{rs}\) be the number of observed edges between blocks \(r\) and \(s\), counting each edge once. The number of possible edges is
 \[
 N_{rs}=
 \begin{cases}
@@ -86,10 +86,11 @@ n_r n_s, &r\ne s,\\[2mm]
 \binom{n_r}{2}, &r=s,
 \end{cases}
 \]
-where \(n_r\) is the size of group \(r\). Consequently,
+where \(n_r\) is the number of students assigned to block \(r\). Consequently,
 \[
 \widehat\omega_{rs}=\frac{m_{rs}}{N_{rs}}.
 \]
+For the observed class assignment \(g^{\mathrm{obs}}\), these fitted block probabilities equal the class edge densities \(\rho_{rs}\) in Table~\ref{tab:dens}.
 Writing out the independent-edge model gives the likelihood
 \[
 L(\omega;A,g)
@@ -108,26 +109,26 @@ m_{rs}\log\widehat\omega_{rs}
 \right].
 \]
 A larger score means that the fitted model assigns greater likelihood to the observed graph.
-We then keep the entire graph fixed, randomly reassign the labels while preserving every group size, and refit the block probabilities after every shuffle. This produces shuffled scores
+We first compute \(S(g^{\mathrm{obs}})\) using the recorded classes as blocks. We then keep the entire graph fixed and uniformly shuffle the recorded class labels among all students. Each shuffled label list defines a new block assignment \(g^{(b)}\), with the same block sizes \(n_r\) as the recorded classes. We refit the block probabilities for each shuffled assignment. This produces shuffled scores
 \[
 S(g^{(1)}),\ldots,S(g^{(B)}).
 \]
-The null hypothesis for this comparison is that, conditional on the group sizes, the labels of the vertices have no effect on the observed connections. 
-We compare these scores using the Monte Carlo value:
+Under the null hypothesis, all assignments of the class labels to the fixed students that preserve the class sizes are equally likely.
+We compare the shuffled scores with the observed score using the Monte Carlo p-value:
 \[
 \widehat p
 =
 \frac{
-1+\#\{b:S(g^{(b)})\ge S(g)\}
+1+\#\{b:S(g^{(b)})\ge S(g^{\mathrm{obs}})\}
 }{
 B+1
 }.
 \]
-For $B=999$ none of the shuffled networks attained a score at least as large as that of the original model. Thus the Monte Carlo value attained its minimum of $0.001$. The results of this test is plotted in 
+For $B=999$, none of the shuffled label assignments attained a score at least as large as \(S(g^{\mathrm{obs}})\). The Monte Carlo p-value therefore equals $0.001$, the smallest value attainable with 999 shuffles. Figure~\ref{fig:Shuffled scores} shows the fitted block probabilities for the observed class assignment and the distribution of shuffled scores.
 \begin{figure}
     \centering
     \includegraphics[width=\linewidth]{contact_analysis/comparing_shuffled_labels/class_comparison.png}
-    \caption{Caption}
+    \caption{Fitted SBM block probabilities for the recorded classes (left) and log-likelihood scores from 999 shuffled label assignments (right). The graph and class sizes remain fixed in every shuffle; the red line marks the score of the observed class assignment.}
     \label{fig:Shuffled scores}
 \end{figure}
 \section{Route A: Does your definition of an edge matter?}
