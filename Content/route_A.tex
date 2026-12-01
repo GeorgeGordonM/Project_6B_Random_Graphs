@@ -5,7 +5,7 @@ More explicit, we compared the existing graph for a threshold of 20 seconds with
 
 Running the same Monte Carlo value analysis as in the prior section for the stricter graphs, each attains the minimum value of 0.001. This underlines that the classes remain relevant for explaining the higher-duration contacts. Although, this result does not imply that the recorded classes are equally informative for the respective networks, it underlines the strong relevance the recorded classes have for contact independent of the overall duration.
 
-Next, we address whether the recorded classes describe brief encounters and sustained contact in the same way. Looking at the graph structures of the three graphs (Table X), we observe that the proportion of edges running within classes increases with a stricter threshold. This result establishes an increasingly assortative graph structure meaning that connections are increasingly denser within groups relative to  between groups connections.
+Next, we address whether the recorded classes describe brief encounters and sustained contact in the same way. Looking at the graph structures of the three graphs (Table X), we observe that the proportion of edges running within classes increases with a stricter threshold. This result establishes overall an increasingly assortative graph structure meaning that connections are increasingly denser within groups relative to  between groups connections.
 
 \begin{table}[htbp]
     \centering
@@ -28,9 +28,37 @@ Nevertheless, it is worth asking whether this development occurs uniformly acros
 Here, the graph density can be considered as the baseline edge probability that a fitted Erd\H{o}s--R\'enyi model would assign to any pair of vertices, regardless of their class membership. Furthermore, to represent multiplicative deviations above and below this baseline symmetrically, we define
 \[
 R_{rs}^{(t)} =
-\log\left(\frac{\widehat{\omega}_{rs}^{(t)}}{\rho^{(t)}}\right).
+\log_2\left(\frac{\widehat{\omega}_{rs}^{(t)}}{\rho^{(t)}}\right).
 \]
 Positive values of $R_{rs}^{(t)}$ indicate higher connectivity relative to the baseline, while negative values indicate lower connectivity. A value of zero indicates that the fitted block probability equals the overall graph density.
+
+
+Figure \ref{fig:routeA_within_class} presents the normalized fitted block probabilities within each class. These are strictly increasing for the classes MP*1, PC, and PSI*, which matches trend of increased assortativity. However, PC* exhibits a strictly decreasing trend, and also for MP*2 $R_{rr}^{(10s)} > R_{rr}^{(600s)}$. Although the class sizes are roughly equal, PC* and MP*2 count with 21 and 27 respectively, less than half as many contact pairs exceeding the 600s thresholds compared to the 56-68 of the other classes. Furthermore, the spread across the fitted block probabilities roughly doubles from the 20s to the 100s thresholds, and almost triples from the 20s to the 600s threshold.
+In summary, the increasing assortativity is not uniformly reflected by the within-class connectivity.
+
+
+
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]
+    {Figures/route_A_within_class_ratio_lineplot.png}
+    \caption{Development of the normalized within-class block
+    probabilities across contact-duration thresholds.
+    The dashed line represents the graph density baseline.}
+    \label{fig:routeA_within_class}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]
+    {Figures/route_A_log_block_probabilities.png}
+    \caption{Log-normalized fitted block probabilities
+    for the three contact-duration thresholds.
+    Grey cells indicate fitted block probabilities of zero.}
+    \label{fig:routeA_log_probabilities}
+\end{figure}
 
 
 Observations
