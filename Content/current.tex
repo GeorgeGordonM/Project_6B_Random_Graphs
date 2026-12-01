@@ -111,7 +111,14 @@ m_{rs}\log\widehat\omega_{rs}
 A larger score means that the fitted model assigns greater likelihood to the observed graph.
 We first compute \(S(g^{\mathrm{obs}})\) using the recorded classes as blocks.
 
-We then keep the entire graph fixed and shuffle the recorded class labels using a Fisher--Yates shuffle. Let \(n=|V|\). For each shuffle, we start with a copy of the list of recorded class labels: position \(i\) corresponds to fixed student \(i\), and its entry is initially \(C_i\). For \(k=n,n-1,\ldots,2\), we choose an index \(j\) uniformly from \(\{1,\ldots,k\}\) and swap the entries in positions \(j\) and \(k\). Position \(k\) is then left unchanged during the remaining steps. Choosing \(j=k\) leaves the entry in place. The resulting list defines the shuffled block assignment \(g^{(b)}\).
+We then keep the entire graph fixed and shuffle the recorded class labels using a Fisher--Yates shuffle. Let \(n=|V|\). For each shuffle, we start with a copy of the list of recorded class labels: position \(i\) corresponds to fixed student \(i\), and its entry is initially \(C_i\). For \(k=n,n-1,\ldots,2\), we choose an index \(j\) uniformly from \(\{1,\ldots,k\}\) and swap the entries in positions \(j\) and \(k\). Position \(k\) is then left unchanged during the remaining steps. Choosing \(j=k\) leaves the entry in place. The resulting list defines the shuffled block assignment \(g^{(b)}\). Figure~\ref{fig:fisher-yates} illustrates one possible shuffle.
+
+\begin{figure}[htbp]
+    \centering
+    \input{Figures/fisher_yates_shuffle}
+    \caption{One possible Fisher--Yates shuffle of five illustrative class labels. Each row shows the list after the indicated step, where \(j\) is chosen uniformly from \(\{1,\ldots,k\}\). Gray positions are left unchanged in later steps. When \(j=k\), the list stays the same, but position \(k\) is still fixed. After the final step, position 1 is also determined.}
+    \label{fig:fisher-yates}
+\end{figure}
 
 To see why this samples uniformly, temporarily distinguish all \(n\) label entries, including copies of the same class label. For any specified final ordering, the required entry is selected for position \(n\) with probability \(1/n\), then for position \(n-1\) with conditional probability \(1/(n-1)\), and so on. Thus every ordering of the distinguished entries has probability
 \[

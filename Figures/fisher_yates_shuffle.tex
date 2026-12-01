@@ -1,0 +1,50 @@
+% One possible backward Fisher--Yates shuffle; positions stay fixed.
+\begin{tikzpicture}[
+    font=\small,
+    cell/.style={draw=black!65, minimum width=7mm, minimum height=7mm,
+                 inner sep=0pt},
+    fixed/.style={cell, fill=black!15},
+    step label/.style={anchor=east},
+    note/.style={anchor=west, font=\footnotesize},
+    >=stealth
+]
+    \node[font=\footnotesize] at (3,1.05) {Student positions (unchanged)};
+    \foreach \i in {1,...,5}
+        \node[font=\footnotesize] at (\i,0.6) {\i};
+
+    \node[step label] at (0.25,0) {Recorded labels};
+    \foreach \i/\entry in {1/A,2/A,3/B,4/B,5/C}
+        \node[cell] (r0c\i) at (\i,0) {\entry};
+
+    \node[step label] at (0.25,-1.2) {$k=5,\ j=2$};
+    \foreach \i/\entry in {1/A,2/C,3/B,4/B}
+        \node[cell] (r1c\i) at (\i,-1.2) {\entry};
+    \node[fixed] (r1c5) at (5,-1.2) {A};
+    \node[note] at (5.7,-1.2) {swap entries 2 and 5};
+    \draw[->] (r0c2.south) -- (r1c5.north);
+    \draw[->] (r0c5.south) -- (r1c2.north);
+
+    \node[step label] at (0.25,-2.4) {$k=4,\ j=4$};
+    \foreach \i/\entry in {1/A,2/C,3/B}
+        \node[cell] at (\i,-2.4) {\entry};
+    \foreach \i/\entry in {4/B,5/A}
+        \node[fixed] at (\i,-2.4) {\entry};
+    \node[note] at (5.7,-2.4) {$j=k$: list unchanged};
+
+    \node[step label] at (0.25,-3.6) {$k=3,\ j=1$};
+    \foreach \i/\entry in {1/B,2/C}
+        \node[cell] at (\i,-3.6) {\entry};
+    \foreach \i/\entry in {3/A,4/B,5/A}
+        \node[fixed] at (\i,-3.6) {\entry};
+    \node[note] at (5.7,-3.6) {swap entries 1 and 3};
+
+    \node[step label] at (0.25,-4.8) {$k=2,\ j=1$};
+    \foreach \i/\entry in {1/C,2/B,3/A,4/B,5/A}
+        \node[fixed] at (\i,-4.8) {\entry};
+    \node[note] at (5.7,-4.8) {swap entries 1 and 2: result $g^{(b)}$};
+
+    \node[cell, minimum width=3mm, minimum height=3mm] at (1,-5.6) {};
+    \node[note] at (1.3,-5.6) {available next};
+    \node[fixed, minimum width=3mm, minimum height=3mm] at (4,-5.6) {};
+    \node[note] at (4.3,-5.6) {fixed};
+\end{tikzpicture}
