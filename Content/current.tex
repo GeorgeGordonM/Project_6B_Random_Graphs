@@ -132,21 +132,38 @@ Repeated class labels do not change the uniformity of the sampling. For any clas
 \]
 This probability is the same for every assignment preserving the class sizes. Each shuffle therefore samples a block assignment \(g^{(b)}\) uniformly, with the original block sizes \(n_r\) and the graph unchanged.
 
-We refit the block probabilities for each shuffled assignment. This produces shuffled scores
+\clearpage
+\subsection{Monte Carlo significance test} \label{sec:monte-carlo}
+
+We test whether class labels are associated with the contact edges. Under the null hypothesis $H_0$, conditional on the fixed graph and the observed class sizes, all size-preserving assignments of the labels to the students are equally likely. Let $T$ denote the fitted log-likelihood score $S(g)$ and $t_{\mathrm{obs}}=S(g^{\mathrm{obs}})$ its observed value. The ideal permutation p-value is
 \[
-S(g^{(1)}),\ldots,S(g^{(B)}).
+    p_\infty(t_{\mathrm{obs}})=\mathbb P_0(T\ge t_{\mathrm{obs}}),
 \]
-Under the null hypothesis, all assignments of the class labels to the fixed students that preserve the class sizes are equally likely.
-We compare the shuffled scores with the observed score using the Monte Carlo p-value:
+where $\mathbb P_0$ denotes probability under $H_0$. This measures how often a random label assignment would fit the graph at least as well as the observed labels.
+
+Since enumerating all assignments is generally impractical, we generate $B$ independent uniform label shuffles, with replacement across shuffles, and refit the block probabilities each time. Write $T_j=S(g^{(j)})$ and define
 \[
-\widehat p
-=
-\frac{
-1+\#\{b:S(g^{(b)})\ge S(g^{\mathrm{obs}})\}
-}{
-B+1
-}.
+    K=\sum_{j=1}^{B}\mathbf 1\{T_j\ge T_{\mathrm{obs}}\},
 \]
+with observed count $k_{\mathrm{obs}}$. Small values of $K$ indicate an unusually large observed score.
+
+The correction for a finite number of simulations follows from a rank argument. Under $H_0$, the observed and shuffled scores are exchangeable. In a setting without ties, the observed score is equally likely to occupy each of the $B+1$ ranks. Thus $K$ is uniform on $\{0,\ldots,B\}$, giving the lower-tail probability
+\[
+    \mathbb P_0(K\le k_{\mathrm{obs}})
+    =\sum_{k=0}^{k_{\mathrm{obs}}}\frac{1}{B+1}
+    =\frac{k_{\mathrm{obs}}+1}{B+1}.
+\]
+This motivates the Monte Carlo p-value $\widehat p=(K+1)/(B+1)$. Our finite permutation distribution can contain ties, so $K$ need not be uniform. Counting tied scores as exceedances makes this same formula valid, possibly conservative:
+\[
+    \mathbb P_0(\widehat p\le\alpha)
+    \le\frac{\lfloor(B+1)\alpha\rfloor}{B+1}
+    \le\alpha.
+\]
+Thus rejection at $\widehat p\le\alpha$ controls the type I error rate, averaging over both the original labels under $H_0$ and the random shuffles.
+
+Although $K/B$ is an unbiased estimator of $p_\infty$ conditional on the observed data, unbiasedness does not guarantee a valid test. Without ties, its rejection probability is $(\lfloor B\alpha\rfloor+1)/(B+1)$, which can exceed $\alpha$. The corrected value has conditional bias $(1-p_\infty)/(B+1)$, but guarantees the required error control~\cite{phipson2010}. If $k_{\mathrm{obs}}=0$, we report $1/(B+1)$, the minimum attainable value, rather than zero. A small p-value supports an association between labels and edges; it does not establish causation or necessarily imply more within-class contacts.
+
+\paragraph{Observed result.}
 For $B=999$, none of the shuffled label assignments attained a score at least as large as \(S(g^{\mathrm{obs}})\). The Monte Carlo p-value therefore equals $0.001$, the smallest value attainable with 999 shuffles. Figure~\ref{fig:Shuffled scores} shows the fitted block probabilities for the observed class assignment and the distribution of shuffled scores.
 \begin{figure}
     \centering
