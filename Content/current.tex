@@ -1,14 +1,13 @@
 
 \section{Introduction} \label{sec:introduction}
 
-Wearable sensors can record which students in a school meet face to face. All students are distributed into classes so it is tempting to read these class labels as the ``communities'' of the contact network. Peel, Larremore and
-Clauset~\cite{peel2017} warn against this: a recorded label need not match the structure of the network, and a label that does not match it may still describe something real. This report asks:
+In many networks, vertices together with their edges form a grouping, where there are more edges between the vertices and a few connections to other vertices. This is called a \textit{community}. In a contact network, a community would be a group of people who meet each other more than other people. Real-life networks often come with labels that would indicate a community, for example, a student's class.  Because the students of a class share lessons and classrooms, it is tempting to read the classes as the communities of a school's contact network. Peel, Larremore and Clauset~\cite{peel2017} warn against this: a recorded label need not match the structure of the network, and a label that does not match it may still describe something real. This report asks:
 \begin{quote}
 \emph{When does a recorded class describe the contacts in a real
 network, and which choices in the data analysis affect that conclusion?}
 \end{quote}
-To answer this, we study the 2012 high-school contacts data set of the
-SocioPatterns collaboration~\cite{fournet2014}. Section~\ref{sec:Part1} turns the
+
+To answer this question, we study the 2012 high-school contacts data set of the SocioPatterns collaboration~\cite{fournet2014}. Section~\ref{sec:Part1} turns the
 raw contact records into a simple graph and describes it.
 Section~\ref{sec:Part2} fits a stochastic block model (SBM) whose blocks are the
 recorded classes, computes its maximised log-likelihood $S(g)$, and compares it
@@ -17,23 +16,30 @@ Section~\ref{sec:RouteA} asks whether the conclusion changes when an
 edge requires at least 100 seconds or 10 minutes of recorded contact instead of
 a single 20-second interval.
 
+\textcolor{red}{as stated in comments, we should make a organisation section. the question is where and how, to describe everything we are doing before the sections. }
 
-\textbf{Data. }For the analysis of contact patterns, we look at high school contacts data set. The data was collected in November 2012 in Marseille, France and contains network of contacts between students in a high school \cite{sociopatterns_hs2012}. Students wore sensors that recorded when two students were in close
-face-to-face contact, with a temporal resolution of 20~seconds \cite{fournet2014}. The data covers seven days of school activity, from Monday to Tuesday (excluding Saturday and Sunday) of the following week in November 2012. The students belong to five classes, and the
-metadata file gives the class and the gender of every student. 
+\section{Part 1: Graph construction} \label{sec:Part1}
 
+\subsection{Data} \label{sec:data}
 
+The data was collected in a high school in Marseilles, France over 7 school days in 2012. It contains students from five classes: \texttt{MP*1} and \texttt{MP*2}
+(mathematics and physics), \texttt{PC} and \texttt{PC*} (physics and chemistry)
+and \texttt{PSI*} (engineering). Each student wore a sensor on the chest. The sensors exchange radio packets only within about 1--1.5\,m, so a recorded contact essentially requires two students to face each other at close range; two
+students count as being in contact during a 20-second interval if their sensors exchange packets in that interval.
 
-\section{Data and Graph construction} \label{sec:Part1}
+We use two files from the SocioPatterns dataset page~\cite{sociopatterns_hs2012}. In the contact list \texttt{thiers\_2012.csv},
+each row $(t,i,j,C_i,C_j)$ states that students $i$ and $j$, of classes $C_i$
+and $C_j$, were in contact during the interval $[t-20\,\mathrm{s},\,t]$, where
+$t$ is a timestamp. The metadata file
+\texttt{highschool\_2012\_\allowbreak metadata.txt} gives each student's id code, class and gender. The data 
 
+The contact list has 45\,047 rows. All 180 students of the metadata file occur in the contact list, and they form five classes (MP*1, MP*2, PC, PC*, PSI*) of sizes 31, 35, 38, 35 and 41. We found no missing labels or values, no loops ($i=j$), no duplicate rows, and no disagreement between the class labels in the two files.
 
-\paragraph{Data and checks.}
-We use the contact list \texttt{thiers\_2012.csv} (one row per 20-second interval: time $t$, students $i$ and $j$, their classes $C_i$ and $C_j$) and the metadata file \texttt{highschool\_2012\_\allowbreak metadata.txt} (student, class, gender). The contact list has 45\,047 rows. All 180 students of the metadata file occur in the contact list, and they form five classes (MP*1, MP*2, PC, PC*, PSI*) of sizes 31, 35, 38, 35 and 41. We found no missing labels or values, no loops ($i=j$), no duplicate rows, and no disagreement between the class labels in the two files.
+\subsection{Graph construction} \label{sec:graph construction}
 
-\paragraph{Graph construction.}
-We keep the whole observation period and all 180 students as vertices. Because one row is one 20-second interval, the same pair appears in many rows. For $i\neq j$ let $w_{ij}$ be the number of rows that record the pair $\{i,j\}$; the total contact time of the pair is $20\,w_{ij}$ seconds. The graph $G=(V,E)$ is simple and unweighted, with $\{i,j\}\in E$ if and only if $w_{ij}>0$. Duplicate rows and loops would be removed before counting, and a student without a class label would be removed; none of these occur, and no student is isolated.
+We represent each student as a vertex in the graph, so our graph has 180 vertices. Because each row in the dataset responds to  one 20-second interval, the same pair appears in many rows. For $i\neq j$ let $w_{ij}$ be the number of rows that record the pair $\{i,j\}$; the total contact time of the pair is $20\,w_{ij}$ seconds. The graph $G=(V,E)$ is simple and unweighted, with $\{i,j\}\in E$ if and only if $w_{ij}>0$. Duplicate rows and loops would be removed before counting, and a student without a class label would be removed; none of these occur, and no student is isolated.
 
-\paragraph{Results.}
+\subsection{Results} \label{sec: results}
 The graph has $|V|=180$ vertices and $|E|=2220$ edges, so its density is $0.138$, and it is connected. The degrees range from 2 to 56 with mean $24.7$ and median 24 (Figure~\ref{fig:dist}, left). The total contact time of an edge is very uneven (Figure~\ref{fig:dist}, middle and right): the median is 60\,s, the mean 406\,s and the maximum 25\,600\,s ($\approx 7$ hours). In total, 785 edges (35.4\%) consist of a single 20-second interval, 881 edges (39.7\%) have at least 100\,s and 267 edges (12.0\%) at least 10 minutes of contact.
 
 \begin{figure}[htbp]
@@ -141,19 +147,22 @@ We test whether class labels are associated with the contact edges. Under the nu
 \]
 where $\mathbb P_0$ denotes probability under $H_0$. This measures how often a random label assignment would fit the graph at least as well as the observed labels.
 
-Since enumerating all assignments is generally impractical, we generate $B$ independent uniform label shuffles, with replacement across shuffles, and refit the block probabilities each time. Write $T_j=S(g^{(j)})$ and define
+Computing the score for every class-size-preserving label assignment would be computationally infeasible. We therefore compare the observed score with scores from \(B\) randomly shuffled assignments. We generate $m$ independent uniform label shuffles, with replacement across shuffles, and refit the block probabilities each time. Write $T_j=S(g^{(j)})$ and define
 \[
-    K=\sum_{j=1}^{B}\mathbf 1\{T_j\ge T_{\mathrm{obs}}\},
+    B=\sum_{j=1}^{m}\mathbf 1\{T_j\ge t_{\mathrm{obs}}\},
 \]
-with observed count $k_{\mathrm{obs}}$. Small values of $K$ indicate an unusually large observed score.
+with observed count $b_{\mathrm{obs}}$. Small values of $B$ indicate an unusually large observed score.
 
-The correction for a finite number of simulations follows from a rank argument. Under $H_0$, the observed and shuffled scores are exchangeable. In a setting without ties, the observed score is equally likely to occupy each of the $B+1$ ranks. Thus $K$ is uniform on $\{0,\ldots,B\}$, giving the lower-tail probability
+From the point of view of the randomization test, the test statistic is B rather than $t_{obs}$,
+and the required tail probability is $\mathbb{P}_0(B\leq b)$$.
+
+Under \(H_0\), the observed statistic and the \(m\) independent simulated statistics all follow the same continuous distribution. Consequently, the observed statistic is equally likely to occupy any of the \(m+1\) ranks: $B=0,...,m$ with equal probability. Thus $B$ is uniform on $\{0,\ldots,m\}$, giving the lower-tail probability
 \[
-    \mathbb P_0(K\le k_{\mathrm{obs}})
-    =\sum_{k=0}^{k_{\mathrm{obs}}}\frac{1}{B+1}
-    =\frac{k_{\mathrm{obs}}+1}{B+1}.
+    \mathbb P_0(B\le b)
+    =\sum_{B=0}^{b}\frac{1}{m+1}
+    =\frac{b+1}{m+1}.
 \]
-This motivates the Monte Carlo p-value $\widehat p=(K+1)/(B+1)$. Our finite permutation distribution can contain ties, so $K$ need not be uniform. Counting tied scores as exceedances makes this same formula valid, possibly conservative:
+This is the Monte Carlo p-value $\widehat p$. Our finite permutation distribution can contain ties, so $K$ need not be uniform. Counting tied scores as exceedances makes this same formula valid, possibly conservative:
 \[
     \mathbb P_0(\widehat p\le\alpha)
     \le\frac{\lfloor(B+1)\alpha\rfloor}{B+1}
