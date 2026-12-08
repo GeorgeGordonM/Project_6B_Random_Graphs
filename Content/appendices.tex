@@ -1,0 +1,44 @@
+
+
+\section{Validity of the Monte Carlo test with replacement and ties}
+\label{app:monte-carlo}
+
+Fix the observed graph and class sizes, and let $\mathcal G$ be the finite set of label assignments preserving those sizes, with $M=|\mathcal G|$. Under $H_0$, the original assignment $g^{(0)}$ is uniform on $\mathcal G$. Conditional on any original assignment, each independent Fisher--Yates shuffle also produces a uniform assignment in $\mathcal G$: every assignment corresponds to the same number of permutations of the individual label entries. Consequently, for any $g_0,\ldots,g_m\in\mathcal G$,
+\[
+    \mathbb P_0\bigl(g^{(0)}=g_0,\ldots,g^{(m)}=g_m\bigr)
+    =\frac{1}{M}\prod_{j=1}^{m}\frac{1}{M}
+    =M^{-(m+1)}.
+\]
+Thus the original and shuffled assignments, and hence their scores $T_0,\ldots,T_m$, are exchangeable. This remains true when an assignment is sampled more than once, when a shuffle reproduces the original assignment, or when different assignments have equal scores. No continuity or distinctness assumption is required. All repeated draws are retained as separate entries; removing duplicate assignments or scores would change the sampling procedure.
+
+For each entry define its inclusive descending rank by
+\[
+    R_i=\sum_{j=0}^{m}\mathbf 1\{T_j\ge T_i\},
+    \qquad i=0,\ldots,m.
+\]
+The count includes the entry itself, so $R_0=B+1$. To handle ties, order all scores from largest to smallest. Every entry in a tied group receives the rank equal to that group's last position. Unlike in the distinct-score derivation, the remaining rank values are not generally equally likely: a block of $k$ tied entries contributes $k$ possible choices for the original entry. Counting all of them at the block's final position can make the rejection rule conservative. Nevertheless, for any integer $q\in\{0,\ldots,m+1\}$, at most $q$ entries can have rank at most $q$: these entries consist of complete tied groups ending within the first $q$ positions. This gives the pointwise inequality
+\[
+    \sum_{i=0}^{m}\mathbf 1\{R_i\le q\}\le q.
+\]
+By exchangeability, all $R_i$ have the same marginal distribution. Taking expectations therefore yields
+\[
+    \mathbb P_0(B+1\le q)
+    =\frac{1}{m+1}\,
+      \mathbb E_0\!\left[\sum_{i=0}^{m}\mathbf 1\{R_i\le q\}\right]
+    \le\frac{q}{m+1}.
+\]
+Since $B+1$ is integer-valued, for every $0\le\alpha\le1$,
+\[
+\begin{aligned}
+    \mathbb P_0\!\left(\frac{B+1}{m+1}\le\alpha\right)
+    &=\mathbb P_0\bigl(B+1\le\lfloor(m+1)\alpha\rfloor\bigr)\\
+    &\le\frac{\lfloor(m+1)\alpha\rfloor}{m+1}
+    \le\alpha.
+\end{aligned}
+\]
+Similarly, taking $q=b+1$ shows that the exact lower-tail probability satisfies
+\[
+    p_e=\mathbb P_0(B\le b)
+    \le\frac{b+1}{m+1}=p_u.
+\]
+The reported value is therefore valid even with replacement and ties, although it can be conservative. These guarantees condition on the graph and class sizes, while averaging over both the original labels under $H_0$ and the random shuffles. They do not condition on the particular observed score: given $T_0=t_{\mathrm{obs}}$, the count instead follows $\operatorname{Binomial}(m,p_\infty(t_{\mathrm{obs}}))$, which is generally not uniform.

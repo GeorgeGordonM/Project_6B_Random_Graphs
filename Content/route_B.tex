@@ -1,30 +1,82 @@
 \section{Route B: Is the relation stable over time?} \label{sec:routeB}
 
-In addition to route A, where we modified the graph such that there is an edge between two students based on their contact time, in this part we create a graph for each day. 
+In addition to route A, where we modified the graph such that there is an edge between two students based on their contact time, in this part, we create a graph for each day. Route B asks whether the relation between the recorded classes and the contacts is the same throughout the whole observation period, or whether it
+depends on which part of the period we use. Our data allow only a
+limited answer. The observation period consists of seven school days,
+and every weekday occurs once, except Monday and Tuesday, which occur
+twice. A difference between two days may therefore come from the weekly timetable, for example a lesson that two classes share on one weekday, just as well as from a change over time. With at most two observations of the same weekday, we cannot separate the two. Moreover, seven days say nothing about stability over longer periods, such as a school term. For these reasons we first chose Route A only, and we include Route B as a shorter complement. Within these data, ``stable over time'' can only mean ``the same on each of the seven days''.
 
-Our goal in this part is to observe whether the relation between the recorded classes and the contacts is stable over time, or whether it depends on the part of the observation period we use. Since our data set contains seven school days, for this part we assume "stable over time" means stable over the whole seven day period. 
 
-We split the contact data into seven school days and construct one simple graph $G_d$ for each day $d = 1, 2, 3, \dots, 7$. Every graph contains all 180 students as vertices, so a student without contact on that day is an isolated vertex. On each daily graph we apply the label test as we did in Section \ref{sec:Part2}. we fit the stochastic block model with the recorded
-classes and compare its score $S_d(g)$ with the scores of $B=999$ shuffles
-of the labels that preserve the class sizes. The number of contacts and of
-active students changes from day to day, so we never compare raw scores across
-days. 
+We split the contact data into seven school days and construct one simple graph $G_d$ for each day $d = 1, 2, \dots, 7$. As in Section \ref{sec:Part1}, two students are connected in $G_d$ if they have at least 20 second interval spent together on day $d$. Every graph contains all 180 students as vertices, so a student without contact on that day is an isolated vertex. 
+
+The days differ in activity (Figure \ref{fig:route_b_daily_edges}: $G_d$ has between 483 and 758 edges and between 145 and 158 active students, which are students that have contact with at least one other student that day, and its density $\rho_d$ ranges from 0.030 to 0.047. On every daily graph we apply the test of Section~\ref{sec:Part2} with
+$m = 999$ shuffles, repeated in five independent batches. Because the
+number of edges differs between days, we compare each daily score
+$S_d(g)$ only with the shuffled scores of the same day. Similarly, we
+compare each fitted block probability $\widehat\omega_{rs}$ with the
+density $\rho_d$ of that day, which is its expected value under
+shuffling.
 
 \begin{figure}[h!]
     \centering
     \includegraphics[width=0.5\linewidth]{Figures/route_b_daily_edges_new.png}
-    \caption{Caption}
-    \label{fig:placeholder}
+    \caption{Number of edges in each daily graph $G_d$ (bars) and number of active students (number above the bar)}
+    \label{fig:route_b_daily_edges}
 \end{figure}
+
 
 \begin{figure}[h!]
     \centering
-    \includegraphics[width=1\linewidth]{Figures/route_ b_daily_ratio.png}
-    \caption{Caption}
-    \label{fig:placeholder}
+    \includegraphics[width=1\linewidth]{Figures/route_b_prob : graph density.png}
+    \caption{Fitted block probabilities relative to graph density,
+  $\widehat{\omega}_{rs}/\rho_d$, for the graph of all seven days and
+  for each daily graph. Cell values show untransformed ratios; the
+  color scale is linear on either side of the baseline one (white).
+  Blue indicates above-baseline connectivity and red indicates
+  below-baseline connectivity.}
+    \label{fig:route_b_fitted_block_probabilities}
 \end{figure}
 
-\textcolor{red}{Explain that on some days there are larger probabilities between MP1 and MP2.}
 
-\textcolor{red}{mention that it is stable (probabiloties between MP1 and MP2 for example) over multiple days)} 
+Each day, between 22 and 35 students have no recorded contact and are
+therefore isolated in $G_d$. The data cannot tell whether such a student
+was absent from school, did not wear the sensor, or met nobody. The isolated
+students are not a fixed group: 94 of the 180 students are isolated on
+at least one day. Furthermore, 8 students have contacts on one day only, and among them are five students with the lowest degrees in Section~\ref{sec:Part1} (degree at most 5). A low degree in the all-days graph therefore partly reflects missing participation rather
+than few contacts.
+
+Figure~\ref{fig:route_b_fitted_block_probabilities} shows which parts of
+the class pattern are stable. Every class is denser than the baseline on
+all seven days: the ratio inside a class lies between 1.7 and 7.7. The six
+pairs of an \texttt{MP} class with one of \texttt{PC}, \texttt{PC*} and
+\texttt{PSI*}, and the pair \texttt{PC*}--\texttt{PSI*}, are sparser
+than the baseline on every day. The strength of these effects varies,
+for example from 2.0 (Wednesday 21) to 7.7 (Tuesday 27 November) for
+\texttt{PC}.
+
+The pair \texttt{MP*1}--\texttt{MP*2}, the two classes with the same
+specialisation, is the clearest example of a pattern that changes
+between days. On Monday 19, Thursday 22 and Monday 26 November its ratio
+is almost the same, 0.90 to 0.94. It is slightly
+higher on Tuesday 20 (1.21), clearly higher on Wednesday 21 and Friday 23
+(1.96 and 1.42; above the shuffled range on Wednesday), and below the
+range on Tuesday 27 November (0.37). Apart from that Tuesday,
+\texttt{MP*1}--\texttt{MP*2} is the densest pair of different classes
+on every day. The all-days ratio of 1.27, which made it the densest such
+pair in Table~\ref{tab:dens}, thus combines quite different days. A
+shared lesson or activity of the two \texttt{MP} classes on Wednesday
+and Friday could explain the higher values, but the data contain no
+timetable, so this remains a possible explanation rather than a finding.
+The repeated weekdays do not settle this either: the two Mondays give
+almost the same value (0.90 and 0.94), but the two Tuesdays do not (1.21
+and 0.37).
+1
+In summary, within these seven days the relation between the recorded
+classes and the contacts is stable: the test gives the same result on
+every day, every class is denser than its baseline on every day, and the
+\texttt{MP} classes rarely meet \texttt{PC}, \texttt{PC*} and
+\texttt{PSI*}. What changes is the strength of these effects and the
+contact between related classes, above all \texttt{MP*1} and
+\texttt{MP*2}. Whether this holds beyond one week in November cannot be
+judged from these data.
 

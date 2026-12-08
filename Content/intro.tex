@@ -1,0 +1,25 @@
+\section{Intro} \label{Intro}
+Networks are everywhere. They arise from connections in social media, chemical bonds of atoms in proteins, transport infrastructure such as road and rail networks and any other system which can be simplified to a set of nodes and their interactions. Structural features of networks are studies to characterize the behaviour of the underlying, and understand the relationships within it. A central aspect in it is \textit{Community Detection}, which aims to find a \textit{good} division of the nodes into groups. Typically, the goal is to find some assortative structure, in which nodes are more connected to nodes of the same group rather than to nodes of other groups, as is the case in a contact network. However, in some networks it may be of interest to look for disassortative structures, which are sparsely connected within groups and most edges crossing group-boundaries instead. Such an approach is for example relevant to study food or supply chains. 
+
+When studying networks, we typically do not only need to consider nodes and edges. Often, we have further information about the nodes, called metadata. This metadata contains properties for the individual nodes, which can be the an individual's age or and animal's size. 
+This metadata may be useful for defining good communities. Nonetheless, it cannot be considered as an omnipotent instance for dividing the vertices into groups, which would lead to incorrect scientific conclusions \cite{peel2017}.
+
+Therefore, it is important to be aware of the fact that metadata may be irrelevant for the network structure. Furthermore, it might be the case that the community detection algorithm captures different aspects of the network structure other than the metadata. This may occur as the community detection problem does not come down to solving for a unique best division. Instead, there may very well be a multitude of competing divisions of which some align more with the metadata and others less. For both possibilities (irrelevance \& different aspects), Peel 2017 describes ways to test for, in order to avoid research mistakes.
+
+Newman 2016 defines a metric to measure the similarity between metadata and graph structure. Beyond this, it proposes a community detection algorithm which directly incorporates metadata, but does not force a resulting division to match the metadata. Instead, this algorithm only favors a division of the nodes is more aligned with the metadata if a reasonable division of such exists.
+
+Both papers highlight that metadata must be treated with care, and incorrect use may lead to incorrect conclusions. This report asks: 
+\begin{quote}
+\emph{When does a recorded class describe the contacts in a real
+network, and which choices in the data analysis affect that conclusion?}
+\end{quote}
+
+
+To answer this question, we study the 2012 high-school contacts data set of the SocioPatterns collaboration~\cite{fournet2014}. Section~\ref{sec:Part1} turns the
+raw contact records into a simple graph and describes it.
+Section~\ref{sec:Part2} fits a stochastic block model (SBM) whose blocks are the
+recorded classes, computes its maximised log-likelihood $S(g)$, and compares it
+with the scores obtained after shuffling the class labels over the students.
+Section~\ref{sec:RouteA} asks whether the conclusion changes when an
+edge requires at least 100 seconds or 10 minutes of recorded contact instead of
+a single 20-second interval.

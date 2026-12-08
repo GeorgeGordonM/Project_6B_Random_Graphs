@@ -1,22 +1,22 @@
 
-\section{Introduction} \label{sec:introduction}
+% \section{Introduction} \label{sec:introduction}
 
-In many networks, vertices together with their edges form a grouping, where there are more edges between the vertices and a few connections to other vertices. This is called a \textit{community}. In a contact network, a community would be a group of people who meet each other more than other people. Real-life networks often come with labels that would indicate a community, for example, a student's class.  Because the students of a class share lessons and classrooms, it is tempting to read the classes as the communities of a school's contact network. Peel, Larremore and Clauset~\cite{peel2017} warn against this: a recorded label need not match the structure of the network, and a label that does not match it may still describe something real. This report asks:
-\begin{quote}
-\emph{When does a recorded class describe the contacts in a real
-network, and which choices in the data analysis affect that conclusion?}
-\end{quote}
+% In many networks, vertices together with their edges form a grouping, where there are more edges between the vertices and a few connections to other vertices. This is called a \textit{community}. In a contact network, a community would be a group of people who meet each other more than other people. Real-life networks often come with labels that would indicate a community, for example, a student's class.  Because the students of a class share lessons and classrooms, it is tempting to read the classes as the communities of a school's contact network. Peel, Larremore and Clauset~\cite{peel2017} warn against this: a recorded label need not match the structure of the network, and a label that does not match it may still describe something real. This report asks:
+% \begin{quote}
+% \emph{When does a recorded class describe the contacts in a real
+% network, and which choices in the data analysis affect that conclusion?}
+% \end{quote}
 
-To answer this question, we study the 2012 high-school contacts data set of the SocioPatterns collaboration~\cite{fournet2014}. Section~\ref{sec:Part1} turns the
-raw contact records into a simple graph and describes it.
-Section~\ref{sec:Part2} fits a stochastic block model (SBM) whose blocks are the
-recorded classes, computes its maximised log-likelihood $S(g)$, and compares it
-with the scores obtained after shuffling the class labels over the students.
-Section~\ref{sec:RouteA} asks whether the conclusion changes when an
-edge requires at least 100 seconds or 10 minutes of recorded contact instead of
-a single 20-second interval.
+% To answer this question, we study the 2012 high-school contacts data set of the SocioPatterns collaboration~\cite{fournet2014}. Section~\ref{sec:Part1} turns the
+% raw contact records into a simple graph and describes it.
+% Section~\ref{sec:Part2} fits a stochastic block model (SBM) whose blocks are the
+% recorded classes, computes its maximised log-likelihood $S(g)$, and compares it
+% with the scores obtained after shuffling the class labels over the students.
+% Section~\ref{sec:RouteA} asks whether the conclusion changes when an
+% edge requires at least 100 seconds or 10 minutes of recorded contact instead of
+% a single 20-second interval.
 
-\textcolor{red}{as stated in comments, we should make a organisation section. the question is where and how, to describe everything we are doing before the sections. }
+% \textcolor{red}{as stated in comments, we should make a organisation section. the question is where and how, to describe everything we are doing before the sections. }
 
 \section{Part 1: Graph construction} \label{sec:Part1}
 
@@ -70,20 +70,33 @@ Table~\ref{tab:dens} gives the edge density $\rho_{rs}$ between classes $r$ and 
 
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.7\linewidth]{Figures/class_density_heatmap.png}
+    \includegraphics[width=0.5\linewidth]{Figures/class_density_heatmap.png}
     \caption{Caption}
     \label{fig:placeholder}
 \end{figure}
 
-\section{Part 2} \label{sec:Part2}
+\section{Part 2: Testing the relevance of recorded classes}
+\label{sec:Part2}
 
-We use the five recorded classes, MP*1, MP*2, PC, PC* and PSI*, as the blocks of a stochastic block model (SBM). As in Section~\ref{sec:Part1}, \(C_i\) denotes student \(i\)'s recorded class. We write \(g_i\) for the student's assigned SBM block and \(g=(g_i)_{i\in V}\) for the block assignment of all students. For the observed class assignment, \(g_i^{\mathrm{obs}}=C_i\). During the permutation test, the assigned blocks change while the recorded classes and the contact graph remain fixed. Throughout this section, \(r\) and \(s\) denote blocks, in the class order used in Table~\ref{tab:dens}.
+Both papers use block models to investigate the relationship between
+node metadata and network structure. Newman and Clauset~\cite{newman2016}
+use metadata to guide the inference of unknown communities.
+In this section, we instead evaluate the recorded classes as a
+given partition using a likelihood-based implementation of the
+blockmodel entropy significance test of Peel et al.~\cite{peel2017}.
+We use the maximised SBM log-likelihood as the test statistic and
+assess significance by comparison with shuffled label assignments.
+
+\subsection{Stochastic block model and likelihood score}
+
+To test whether the recorded classes are associated with the contact structure, we use a stochastic block model (SBM) to score the class assignment and compare its fit with randomly shuffled assignments. The SBM is a standard model of network structure in
+which n nodes are assigned to groups or blocks then edges are placed between them independently with probabilities that are a function of block membership only \cite{newman2016}. We use the five recorded classes, MP*1, MP*2, PC, PC* and PSI*, as the blocks of the SBM. As in Section~\ref{sec:Part1}, \(C_i\) denotes student \(i\)'s recorded class. We write \(g_i\) for the student's assigned SBM block and \(g=(g_i)_{i\in V}\) for the block assignment of all students. For the observed class assignment, \(g_i^{\mathrm{obs}}=C_i\). For this comparison, we permute the assigned blocks while the recorded classes and the contact graph remain fixed. Throughout this section, \(r\) and \(s\) denote blocks, in the class order used in Table~\ref{tab:dens}.
 
 Let \(A\) be the adjacency matrix of the observed graph, with \(A_{ij}=1\) if \(\{i,j\}\in E\) and \(A_{ij}=0\) otherwise. The SBM assumes that, given the block assignment \(g\) and the block probability matrix \(\omega\), the edge indicators for distinct unordered pairs of students are independent, with
 \[
 \mathbb P\bigl(\{i,j\}\in E\mid g,\omega\bigr)=\omega_{g_i g_j},\qquad i<j.
 \]
-Here \(\omega_{rs}=\omega_{sr}\) is the probability that two students assigned to blocks \(r\) and \(s\) have at least one recorded contact during the observation period.
+Here \(\omega_{rs}=\omega_{sr}\) is the probability that two students assigned to blocks \(r\) and \(s\) have at least one recorded contact during the observation period, this is obviously symmetric.
 For a given block assignment \(g\), let \(m_{rs}\) be the number of observed edges between blocks \(r\) and \(s\), counting each edge once. The number of possible edges is
 \[
 N_{rs}=
@@ -92,10 +105,11 @@ n_r n_s, &r\ne s,\\[2mm]
 \binom{n_r}{2}, &r=s,
 \end{cases}
 \]
-where \(n_r\) is the number of students assigned to block \(r\). Consequently,
+where \(n_r\) is the number of students assigned to block \(r\). We can now define the fitted block probabilities,
 \[
-\widehat\omega_{rs}=\frac{m_{rs}}{N_{rs}}.
+\widehat\omega_{rs}=\frac{m_{rs}}{N_{rs}}
 \]
+which are the maximum likelihood estimator of the edge probabilities.
 For the observed class assignment \(g^{\mathrm{obs}}\), these fitted block probabilities equal the class edge densities \(\rho_{rs}\) in Table~\ref{tab:dens}.
 Writing out the independent-edge model gives the likelihood
 \[
@@ -105,7 +119,7 @@ L(\omega;A,g)
 \omega_{g_i g_j}^{A_{ij}}
 (1-\omega_{g_i g_j})^{1-A_{ij}}.
 \]
-Substituting the fitted probabilities and taking logarithms gives
+Substituting the fitted probabilities and taking logarithms gives us the score of the recorded group called $S(g)$,
 \[
 S(g)=
 \sum_{r\le s}
@@ -117,7 +131,15 @@ m_{rs}\log\widehat\omega_{rs}
 A larger score means that the fitted model assigns greater likelihood to the observed graph.
 We first compute \(S(g^{\mathrm{obs}})\) using the recorded classes as blocks.
 
-We then keep the entire graph fixed and shuffle the recorded class labels using a Fisher--Yates shuffle. Let \(n=|V|\). For each shuffle, we start with a copy of the list of recorded class labels: position \(i\) corresponds to fixed student \(i\), and its entry is initially \(C_i\). For \(k=n,n-1,\ldots,2\), we choose an index \(j\) uniformly from \(\{1,\ldots,k\}\) and swap the entries in positions \(j\) and \(k\). Position \(k\) is then left unchanged during the remaining steps. Choosing \(j=k\) leaves the entry in place. The resulting list defines the shuffled block assignment \(g^{(b)}\). Figure~\ref{fig:fisher-yates} illustrates one possible shuffle.
+\subsection{Null hypothesis and label permutations}
+
+We test whether the recorded class labels are associated with the contact edges. Under the null hypothesis $H_0$, conditional on the fixed graph and the observed class sizes, all assignments of labels to students that preserve these sizes are equally likely. Let $T=S(g)$ denote the fitted log-likelihood score of a uniformly sampled assignment and let $t_{\mathrm{obs}}=S(g^{\mathrm{obs}})$ be the score of the recorded labels. Since larger scores indicate a better fit to the graph, the ideal permutation p-value is
+\[
+    p_\infty(t_{\mathrm{obs}})=\mathbb P_0(T\ge t_{\mathrm{obs}}),
+\]
+where $\mathbb P_0$ denotes probability under $H_0$, conditional on the graph and class sizes. This is the probability that a random label assignment fits the graph at least as well as the recorded labels.
+
+We then keep the entire graph fixed and shuffle the recorded class labels using a Fisher--Yates shuffle, which samples uniformly over all possible orderings. Let \(n=|V|\). For each shuffle, we start with a copy of the list of recorded class labels: position \(i\) corresponds to fixed student \(i\), and its entry is initially \(C_i\). For \(k=n,n-1,\ldots,2\), we choose an index \(j\) uniformly from \(\{1,\ldots,k\}\) and swap the entries in positions \(j\) and \(k\). Position \(k\) is then left unchanged during the remaining steps. Choosing \(j=k\) leaves the entry in place. The resulting list defines the shuffled block assignment \(g^{(\ell)}\). Figure~\ref{fig:fisher-yates} illustrates one possible shuffle.
 
 \begin{figure}[htbp]
     \centering
@@ -132,85 +154,91 @@ To see why this samples uniformly over all possible orderings, temporarily disti
 \]
 Note that every ordering is achievable with this shuffle, thus this samples uniformly over all possible orderings.
 
-Repeated class labels do not change the uniformity of the sampling. For any class-label assignment preserving the class sizes, the \(n_r\) distinguished copies of class \(r\) can be arranged among its assigned positions in \(n_r!\) ways without changing the class-label list. In general, each class-label assignment corresponds to \(\prod_r n_r!\) distinguished orderings and therefore has probability
+Note that repeated class labels do not change the uniformity of the sampling. For any class-label assignment preserving the class sizes, the \(n_r\) distinguished copies of class \(r\) can be arranged among its assigned positions in \(n_r!\) ways without changing the class-label list. In general, each class-label assignment corresponds to \(\prod_r n_r!\) distinguished orderings and therefore has probability
 \[
 \frac{\prod_r n_r!}{n!}.
 \]
-This probability is the same for every assignment preserving the class sizes. Each shuffle therefore samples a block assignment \(g^{(b)}\) uniformly, with the original block sizes \(n_r\) and the graph unchanged.
+This probability is the same for every assignment preserving the class sizes. Each shuffle therefore samples a block assignment \(g^{(\ell)}\) uniformly, with the original block sizes \(n_r\) and the graph unchanged.
 
 \clearpage
 \subsection{Monte Carlo significance test} \label{sec:monte-carlo}
 
-We test whether class labels are associated with the contact edges. Under the null hypothesis $H_0$, conditional on the fixed graph and the observed class sizes, all size-preserving assignments of the labels to the students are equally likely. Let $T$ denote the fitted log-likelihood score $S(g)$ and $t_{\mathrm{obs}}=S(g^{\mathrm{obs}})$ its observed value. The ideal permutation p-value is
+
+
+Evaluating every possible assignment is computationally infeasible, so we generate $m$ independent uniform Fisher--Yates shuffles, with replacement across shuffles, and refit the block probabilities for each assignment. Write $T_\ell=S(g^{(\ell)})$ for the shuffled scores, $\ell=1,\ldots,m$, and $T_0=T_{\mathrm{obs}}$ for the score of the original labels viewed as a random variable under $H_0$. Its realised value is $t_{\mathrm{obs}}$. The number of shuffled scores at least as large as the original score is
 \[
-    p_\infty(t_{\mathrm{obs}})=\mathbb P_0(T\ge t_{\mathrm{obs}}),
+    B=\sum_{\ell=1}^{m}\mathbf 1\{T_\ell\ge T_0\}.
 \]
-where $\mathbb P_0$ denotes probability under $H_0$. This measures how often a random label assignment would fit the graph at least as well as the observed labels.
+Small values of $B$ indicate an unusually large original score, so evidence against $H_0$ lies in the lower tail of this count. Conditional on the observed score ($t_{obs}$), $B$ has a binomial distribution with parameters $m$ and $p_\infty(t_{\mathrm{obs}})$. Thus $\hat{p}=B/m$ is an unbiased estimator of $p_{\infty}$, but as shown in \cite{phipson2010} the type I error probability $\mathbb P_0(\hat{p}\le\alpha)$ can exceed $\alpha$. Following Phipson and Smyth~\cite{phipson2010}, we obtain a p-value that controls the type I error rate by viewing the test statistic as $B$ rather than $t_{obs}$.
 
-Computing the score for every class-size-preserving label assignment would be computationally infeasible. We therefore compare the observed score with scores from \(B\) randomly shuffled assignments. We generate $m$ independent uniform label shuffles, with replacement across shuffles, and refit the block probabilities each time. Write $T_j=S(g^{(j)})$ and define
+We therefore evaluate the lower-tail probability $\mathbb P_0(B\le b)$, where $b$ is the realised exceedance count. To see how this gives a p-value, first assume that all scores $T_0,T_1,\ldots,T_m$ are distinct. Under $H_0$ these scores are exchangeable, so $T_0$ is equally likely to occupy any of the $m+1$ ranks when the scores are ordered from largest to smallest. Since $B$ counts the scores larger than $T_0$, it is one less than this rank and is therefore uniformly distributed on $\{0,\ldots,m\}$. Hence
 \[
-    B=\sum_{j=1}^{m}\mathbf 1\{T_j\ge t_{\mathrm{obs}}\},
-\]
-with observed count $b_{\mathrm{obs}}$. Small values of $B$ indicate an unusually large observed score.
-
-From the point of view of the randomization test, the test statistic is B rather than $t_{obs}$,
-and the required tail probability is $\mathbb{P}_0(B\leq b)$$.
-
-Under \(H_0\), the observed statistic and the \(m\) independent simulated statistics all follow the same continuous distribution. Consequently, the observed statistic is equally likely to occupy any of the \(m+1\) ranks: $B=0,...,m$ with equal probability. Thus $B$ is uniform on $\{0,\ldots,m\}$, giving the lower-tail probability
-\[
-    \mathbb P_0(B\le b)
-    =\sum_{B=0}^{b}\frac{1}{m+1}
+    p_u(b)=\mathbb P_0(B\le b)
+    =\sum_{r=0}^{b}\frac{1}{m+1}
     =\frac{b+1}{m+1}.
 \]
-This is the Monte Carlo p-value $\widehat p$. Our finite permutation distribution can contain ties, so $K$ need not be uniform. Counting tied scores as exceedances makes this same formula valid, possibly conservative:
+In our procedure, sampling with replacement can produce repeated assignments and tied scores. The same formula still gives a valid, possibly conservative p-value when ties are counted as exceedances, see Appendix~\ref{app:monte-carlo}. We now define $B_0$ as the original score under $H_0$. For $0\le\alpha\le1$, the integer-valued nature of $B+1$ now yields
 \[
-    \mathbb P_0(\widehat p\le\alpha)
-    \le\frac{\lfloor(B+1)\alpha\rfloor}{B+1}
+\begin{aligned}
+    \mathbb P_0\!\left(\frac{B+1}{m+1}\le\alpha\right)
+    &=\mathbb P_0\bigl(B+1\le(m+1)\alpha\bigr)\\
+    &=\mathbb P_0\bigl(B+1\le\lfloor(m+1)\alpha\rfloor\bigr)\\
+    &\le\frac{\lfloor(m+1)\alpha\rfloor}{m+1}
     \le\alpha.
+\end{aligned}
 \]
-Thus rejection at $\widehat p\le\alpha$ controls the type I error rate, averaging over both the original labels under $H_0$ and the random shuffles.
+Thus rejecting $H_0$ when the reported value $p_u(b)\le\alpha$ has type I error probability at most $\alpha$. Although $(B+1)/(m+1)$, conditional on $t_{obs}$, has a positive bias as an estimator of $p_\infty(t_{obs})$, we obtain the correct size of the test. In particular, if no shuffled score reaches the observed score, we report $1/(m+1)$, the minimum attainable value, rather than zero. It is obvious that a permutation test could never yield an exactly zero p-value if all permutations were exhaustively
+enumerated, and it makes no inferential sense to assert that the p-value can be reduced to
+zero by considering only a subset of the permutations \cite{phipson2010}.
 
-Although $K/B$ is an unbiased estimator of $p_\infty$ conditional on the observed data, unbiasedness does not guarantee a valid test. Without ties, its rejection probability is $(\lfloor B\alpha\rfloor+1)/(B+1)$, which can exceed $\alpha$. The corrected value has conditional bias $(1-p_\infty)/(B+1)$, but guarantees the required error control~\cite{phipson2010}. If $k_{\mathrm{obs}}=0$, we report $1/(B+1)$, the minimum attainable value, rather than zero. A small p-value supports an association between labels and edges; it does not establish causation or necessarily imply more within-class contacts.
+\subsection{Results and interpretation}
 
-\paragraph{Observed result.}
-For $B=999$, none of the shuffled label assignments attained a score at least as large as \(S(g^{\mathrm{obs}})\). The Monte Carlo p-value therefore equals $0.001$, the smallest value attainable with 999 shuffles. Figure~\ref{fig:Shuffled scores} shows the fitted block probabilities for the observed class assignment and the distribution of shuffled scores.
+In our analysis, $m=999$ and none of the shuffled assignments attained a score at least as large as $S(g^{\mathrm{obs}})$, so $b=0$ and $p_u(b)=0.001$. Figure~\ref{fig:Shuffled scores} shows the fitted block probabilities for the recorded classes and the distribution of shuffled scores. 
+
+The small p-value indicates that the recorded class partition fits
+the observed contact network unusually well compared with randomly
+shuffled assignments preserving the class sizes. Following
+Peel et al.~\cite{peel2017}, we interpret this as evidence that the
+recorded classes provide information about the network structure.
+This does not establish that they constitute the unique or
+best community partition. Statistical significance
+also does not measure the strength of the relationship: whether
+contacts are concentrated within classes must be assessed from
+the fitted block probabilities. Finally, the observed association
+does not establish a causal effect of class membership on contacts.
 \begin{figure}
     \centering
     \includegraphics[width=\linewidth]{contact_analysis/comparing_shuffled_labels/class_comparison.png}
     \caption{Fitted SBM block probabilities for the recorded classes (left) and log-likelihood scores from 999 shuffled label assignments (right). The graph and class sizes remain fixed in every shuffle; the red line marks the score of the observed class assignment.}
     \label{fig:Shuffled scores}
 \end{figure}
-\section{Route A: Does your definition of an edge matter?}
+% \section{Route A: Does your definition of an edge matter?}
 
-\section{notes about the project}
+% \section{notes about the project}
 
-\begin{itemize}
-    \item High school contacts data set (2012)
-    \item most likely route A of the 2 routes
-    \item questions in the meeting: What exactly is the the resolution
-    \item what value of B do we take? 999 or 9999 (to have denominator $10^x$ for $x = 3$ or $4$)
+% \begin{itemize}
+%     \item High school contacts data set (2012)
+%     \item most likely route A of the 2 routes
+%     \item questions in the meeting: What exactly is the the resolution
+%     \item what value of $m$ do we take? 999 or 9999 (to have denominator $10^x$ for $x = 3$ or $4$)
 
-    \item Change definition of edge to how many interactions regarding connecting time (myb) 
-
-    
-\end{itemize}
-
-\section{steps}
-\begin{itemize}
-    \item Plots /Tables of basic simple graph using $w_{ij} > 0$
-    \item TEsting shuffled network against given network
-    \item Write introduction to out project and start writing about the first exercise (Andris) 
-    \item Look into genders as well in the SBM
-    \item Check code for both part 1 and 2 
-    \item Run Monte carlo value "Code" with a large B
-    \item Look at genders and shuffle genders not classes for part 2 and look at the result and explain that gender does not play such a big role as communities. 
-    \item look and explain the time comparison probabilities (for example females in MP1 for 20s, 100s and 600s remains the same)     
-
+%     \item Change definition of edge to how many interactions regarding connecting time (myb) 
 
     
+% \end{itemize}
+
+% \section{steps}
+% \begin{itemize}
+%     \item Plots /Tables of basic simple graph using $w_{ij} > 0$
+%     \item TEsting shuffled network against given network
+%     \item Write introduction to out project and start writing about the first exercise (Andris) 
+%     \item Look into genders as well in the SBM
+%     \item Check code for both part 1 and 2 
+%     \item Run Monte carlo value "Code" with a large $m$
+%     \item Look at genders and shuffle genders not classes for part 2 and look at the result and explain that gender does not play such a big role as communities. 
+%     \item look and explain the time comparison probabilities (for example females in MP1 for 20s, 100s and 600s remains the same)     
+
+
     
-\end{itemize}
-
-
-\section{Appendix A: Code}
-
+    
+% \end{itemize}
