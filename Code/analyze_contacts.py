@@ -16,8 +16,8 @@ import math
 import xml.etree.ElementTree as ET
 
 
-ROOT = Path(__file__).resolve().parent
-OUT = ROOT / "contact_analysis"
+ROOT = Path(__file__).resolve().parents[1] / "data"
+OUT = ROOT.parent / "runs" / "part-1"
 STEP = 20
 UNKNOWN = "Unknown"
 
@@ -197,7 +197,7 @@ def main():
         "degree_bins": degree_bins, "edge_time_bins": edge_time_bins,
         "group_density_upper_triangle": density_rows,
     }
-    OUT.mkdir(exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     save_csv("vertices.csv", ["id", "class", "gender", "degree", "total_pair_contact_seconds", "seconds_with_any_contact"],
              [(i, labels[i], gender[i], len(neighbors[i]), strengths[i], STEP*len(active_times[i])) for i in vertices])

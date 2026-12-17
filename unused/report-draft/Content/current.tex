@@ -44,7 +44,7 @@ The graph has $|V|=180$ vertices and $|E|=2220$ edges, so its density is $0.138$
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{Figures/degree_contact_time.png}
+\includegraphics[width=\textwidth]{../../results/part-1/degree_contact_time.png}
 \caption{Degree distribution (left) and total contact time per edge: in minutes with a logarithmic vertical axis (middle) and as $\log_{10}$ of seconds (right).}
 \label{fig:dist}
 \end{figure}
@@ -70,7 +70,7 @@ Table~\ref{tab:dens} gives the edge density $\rho_{rs}$ between classes $r$ and 
 
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.5\linewidth]{Figures/class_density_heatmap.png}
+    \includegraphics[width=0.5\linewidth]{../../results/part-1/class_density_heatmap.png}
     \caption{Caption}
     \label{fig:placeholder}
 \end{figure}
@@ -143,7 +143,7 @@ We then keep the entire graph fixed and shuffle the recorded class labels using 
 
 \begin{figure}[htbp]
     \centering
-    \input{Figures/fisher_yates_shuffle}
+    \input{../../results/part-2/fisher_yates_shuffle}
     \caption{One possible Fisher--Yates shuffle of five illustrative class labels. Each row shows the list after the indicated step, where \(j\) is chosen uniformly from \(\{1,\ldots,k\}\). Gray positions are left unchanged in later steps. When \(j=k\), the list stays the same, but position \(k\) is still fixed. After the final step, position 1 is also determined.}
     \label{fig:fisher-yates}
 \end{figure}
@@ -208,7 +208,7 @@ the fitted block probabilities. Finally, the observed association
 does not establish a causal effect of class membership on contacts.
 \begin{figure}
     \centering
-    \includegraphics[width=\linewidth]{contact_analysis/comparing_shuffled_labels/class_comparison.png}
+    \includegraphics[width=\linewidth]{../../results/part-2/class_comparison.png}
     \caption{Fitted SBM block probabilities for the recorded classes (left) and log-likelihood scores from 999 shuffled label assignments (right). The graph and class sizes remain fixed in every shuffle; the red line marks the score of the observed class assignment.}
     \label{fig:Shuffled scores}
 \end{figure}

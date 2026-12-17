@@ -1,9 +1,11 @@
 ﻿"""Compare school labels on any-contact, >=100s, and >=600s graphs.
 
-Use --split-by-gender for class/gender groups, or --both for both options.
-Use --shuffles 999 --repeats 5 --seed 42 for repeated shuffled baselines.
+For Part 2 and Route A, use --shuffles 999 --repeats 5 --seed 42.
+Part 2 uses the first 20s run. Route A compares the three thresholds.
+The exploratory --split-by-gender and --both options permute joint labels
+across the entire school. The report's within-class gender test is separate.
 --self-test checks a tiny graph. Compare each graph only with its own baseline.
-Requires numpy and matplotlib. Input files live beside this script.
+Requires numpy and matplotlib. Reads data/ and writes runs/thresholds/.
 
 For fixed labels: L = product_{r<=s} p_rs^m_rs (1-p_rs)^(N_rs-m_rs).
 N_rr = n_r(n_r-1)/2; N_rs = n_r*n_s for different groups.
@@ -19,8 +21,8 @@ import random
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parent
-OUTPUT = ROOT / "contact_analysis" / "comparing_shuffled_labels" / "duration_thresholds"
+ROOT = Path(__file__).resolve().parents[1] / "data"
+OUTPUT = ROOT.parent / "runs" / "thresholds"
 # Chosen before shuffling: 100s retains 881/2220 edges; 600s retains 267/2220.
 # Neither is almost unchanged/empty (600s still connects 150 of 180 students).
 CUTOFFS = (20, 100, 600)  # 20s is one recorded interval: the original graph.

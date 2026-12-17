@@ -2,7 +2,7 @@
 
 Five vertices: A={1,2,3}, B={4,5}; edges 12,23,45,14.
 Edges passed to the fitter use zero-based vertex positions.
-Run with: python3 -m unittest -v test_sbm_permutation
+From unused/ run python3 -m unittest -v Code.test_sbm_permutation
 """
 
 from collections import Counter

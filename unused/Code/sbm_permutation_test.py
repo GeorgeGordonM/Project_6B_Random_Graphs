@@ -1,6 +1,6 @@
 """Fixed-graph, class-size and gender-preserving ID permutation test for a Bernoulli SBM.
 
-Run: python3 sbm_permutation_test.py --shuffles 10 --seed 20261008
+From unused/ run python3 -m Code.sbm_permutation_test --shuffles 10 --seed 20261008
 Uses only the standard library; leaves the input graph unchanged.
 """
 
@@ -17,10 +17,10 @@ import statistics
 import xml.etree.ElementTree as ET
 
 
-ROOT = Path(__file__).resolve().parent
-OUT = ROOT / "contact_analysis"
-GRAPH = OUT / "contact_graph.graphml"
-METADATA = ROOT / "highschool_2012_metadata.txt"
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "runs" / "validation"
+GRAPH = ROOT / "results" / "part-1" / "contact_graph.graphml"
+METADATA = ROOT / "data" / "highschool_2012_metadata.txt"
 NS = {"g": "http://graphml.graphdrawing.org/xmlns"}
 
 
@@ -174,6 +174,7 @@ def main():
     if args.shuffles < 1:
         parser.error("--shuffles must be positive")
 
+    OUT.mkdir(parents=True, exist_ok=True)
     source_hash = hashlib.sha256(GRAPH.read_bytes()).hexdigest()
     vertices, original_labels, edges = read_graph(GRAPH)
     genders = read_genders(METADATA, vertices, original_labels)
