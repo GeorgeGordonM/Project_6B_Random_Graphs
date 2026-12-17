@@ -8,9 +8,10 @@ How well do recorded school classes explain face-to-face contacts? We compare th
 | --- | --- | --- |
 | [§2 · Part 1](#part-1-graph-construction) | [Build the contact graph](Code/analyze_contacts.py) | [Graph, Table 1 and Figures 1–2](results/part-1/) |
 | [§3 · Part 2](#part-2-class-label-permutations) | [Fit the SBM and shuffle classes](Code/comparing_shuffled_labels.py#L62-L116) | [Scores and Figures 3–4](results/part-2/) |
-| [§4 · Route A](#route-a-contact-duration) | [Test the three duration thresholds](Code/comparing_shuffled_labels.py#L200-L254) | [Class tests and Figures 5–7](results/route-a/) |
-| [§4 · Gender within class](#gender-within-class) | Missing | Table 3 is in the report |
-| [§5 · Route B](#route-b-daily-networks) | Missing | [Figures 8–9](results/route-b/) |
+| [§4 · Route A](#route-a-contact-duration) | [Test the three duration thresholds](Code/comparing_shuffled_labels.py#L200-L254) | [Class tests](results/route-a/repeat_summary.csv) |
+| [§4 · Connectivity and exclusions](#connectivity-and-exclusions) | [Calculate connectivity](Code/route_analysis.py#L54-L74) · [Exclude two MP\*2 students](Code/route_a.py#L67-L76) | Table 2 and [Figures 5–7](results/route-a/) |
+| [§4 · Gender within class](#gender-within-class) | [Shuffle gender and calculate three scores](Code/route_a.py#L16-L64) | Table 3 in the report |
+| [§5 · Route B](#route-b-daily-networks) | [Build and test the daily graphs](Code/route_b.py) | [Figures 8–9](results/route-b/) |
 
 Overleaf holds the current report. The [project brief and papers](references/) accompany the analysis. The [unused folder](unused/) holds the earlier draft, alternative tests and superseded figures.
 
@@ -25,9 +26,11 @@ python -m pip install numpy matplotlib tzdata
 python Code/analyze_contacts.py
 python Code/comparing_shuffled_labels.py --self-test
 python Code/comparing_shuffled_labels.py --shuffles 999 --repeats 5 --seed 42
+python Code/route_a.py
+python Code/route_b.py
 ```
 
-The last command covers both Part 2 and Route A. Each batch uses its own seed from 42 through 46. The script makes diagnostic plots. The original plotting scripts for the report's PNG figures are missing.
+The class-label script covers Part 2 and the three thresholds in Route A. The two route scripts run independently using the [shared contact loader](Code/route_analysis.py#L17-L51) and [plotting functions](Code/route_plots.py). For the report layout, use Python 3.13, NumPy 2.5.5 and Matplotlib 3.11.2.
 
 ## Part 1. Graph construction
 
@@ -53,12 +56,31 @@ Use **repeat 1, seed 42** in `runs/thresholds/class_20s_scores.csv`. Shuffle 0 o
 | 100 seconds | 881 | [100 s scores](results/route-a/class_100s_scores.csv) | [100 s matrix](results/route-a/class_100s_probabilities.csv) |
 | 600 seconds | 267 | [600 s scores](results/route-a/class_600s_scores.csv) | [600 s matrix](results/route-a/class_600s_probabilities.csv) |
 
-The repository lacks the original calculations for the within-class edge shares in Table 2, the MP\*2 exclusions, and the conditional and density-normalized connectivity measures in [Figures 5–7](results/route-a/).
+### Connectivity and exclusions
+
+Run `python Code/route_a.py` for both Route A analyses. The [connectivity calculations](Code/route_analysis.py#L54-L74) give each threshold's edge count, density and share of within-class edges in `runs/route-a/thresholds.csv` (Table 2).
+
+- [Figure 5](results/route-a/route_A_conditional_within_class_probability.png) shows the fraction of each class's edge endpoints that lead to classmates. The [MP\*2 calculation](Code/route_a.py#L67-L76) removes students 629 and 649 and all their incident edges before fitting the model again. The dashed line shows the resulting probabilities.
+- [Figure 6](results/route-a/route_A_combined_within_outside_connectivity.png) divides the within-class and weighted outside-class probabilities by graph density. The values for Figures 5 and 6 are in `connectivity.csv`.
+- [Figure 7](results/route-a/route_A_relative_block_probabilities_linear.png) shows each class pair's fitted probability divided by graph density. The values are in `block_ratios.csv`.
+
+[Plot Figures 5 and 6](Code/route_plots.py#L33-L77) · [Plot Figure 7](Code/route_plots.py#L113-L125)
 
 ### Gender within class
 
-Table 3 keeps each student's class fixed and shuffles gender **within each class**. The code for the overall, within-class and between-class scores is missing. The exploratory `--split-by-gender` and `--both` options shuffle joint class and gender labels across the school. Their [saved outputs](unused/joint-labels/) answer a different question.
+For Table 3, [`route_a.py`](Code/route_a.py#L16-L64) shuffles gender **within each class** 999 times using seed 42. Each threshold uses the same assignments. The [ten-group model](Code/route_a.py#L29-L55) gives an overall score and separate scores for pairs in the same class and in different classes.
+
+The nine *p*-values are in `runs/route-a/gender_tests.csv`. The three `gender_scores_*s.csv` files contain the observed score at shuffle 0 and the scores of all shuffled assignments. Ties count towards the *p*-value. The exploratory [joint-label analyses](unused/joint-labels/) shuffle class and gender together across the school.
 
 ## Route B. Daily networks
 
-[Figure 8](results/route-b/route_b_daily_edges_new.png) shows daily edges and active students. [Figure 9](results/route-b/route_b_relative_block_probabilities.png) compares block probabilities with each day's density. The code for the seven daily graphs, student participation, daily ratios and five batches of 999 shuffles per day is missing. Part 1 counts daily records only.
+Run `python Code/route_b.py`. The [contact loader](Code/route_analysis.py#L17-L51) splits the observations by local date in Paris. Each graph retains all 180 students. The [daily permutation tests](Code/route_b.py#L12-L22) apply the Part 2 procedure separately to each day, using five batches of 999 shuffles with seeds 42 through 46.
+
+The script writes its outputs to `runs/route-b/`.
+
+| Output | Contents |
+| --- | --- |
+| `daily_graphs.csv` and `participation.csv` | Daily edges, active students, isolates, density, days of participation and all-days degree. [Figure 8](results/route-b/route_b_daily_edges_new.png) · [Plotting code](Code/route_plots.py#L132-L152) |
+| `block_ratios.csv` | Fitted class-pair probabilities relative to the density of each graph, including the pooled graph. [Figure 9](results/route-b/route_b_relative_block_probabilities.png) · [Plotting code](Code/route_plots.py#L155-L171) |
+| `daily_tests.csv` and `daily_scores.csv` | Observed scores, exceedances, *p*-values and individual shuffle scores for all 35 batches |
+| `daily_ranges.csv` | Observed class-pair ratios and the 2.5th and 97.5th percentiles under shuffling |
